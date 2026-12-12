@@ -1,0 +1,1302 @@
+{
+"07FA": {
+"ident": "07FA",
+"name": "Ocean Reef Club Airport",
+"lat": 25.3254,
+"lon": -80.2748,
+"municipality": "Key Largo",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"2O7": {
+"ident": "2O7",
+"name": "Independence Airport",
+"lat": 36.8154,
+"lon": -118.2045,
+"municipality": "Independence",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"5WA8": {
+"ident": "5WA8",
+"name": "Hogan's Corner Airport",
+"lat": 47.0417,
+"lon": -124.1457,
+"municipality": "Hoquiam",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"6JUYH": {
+"ident": "6JUYH",
+"name": "Coyote Flats",
+"lat": 37.2048,
+"lon": -118.4772,
+"municipality": "Aspendell",
+"country": "US",
+"type": "closed",
+"source": "ourairports:US-1484"
+},
+"7FA1": {
+"ident": "7FA1",
+"name": "Sugar Loaf Shores Airport",
+"lat": 24.6489,
+"lon": -81.5784,
+"municipality": "Key West",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"8S1": {
+"ident": "8S1",
+"name": "Polson Airport",
+"lat": 47.6954,
+"lon": -114.185,
+"municipality": "Polson",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"BGBW": {
+"ident": "BGBW",
+"name": "Narsarsuaq Airport",
+"lat": 61.1596,
+"lon": -45.4247,
+"municipality": "Narsarsuaq",
+"country": "GL",
+"type": "heliport",
+"source": "ourairports"
+},
+"BGKK": {
+"ident": "BGKK",
+"name": "Kulusuk Airport",
+"lat": 65.5736,
+"lon": -37.1236,
+"municipality": "Kulusuk",
+"country": "GL",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"BIBD": {
+"ident": "BIBD",
+"name": "Bildudalur Airport",
+"lat": 65.6413,
+"lon": -23.5462,
+"municipality": "Bildudalur",
+"country": "IS",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"BIEG": {
+"ident": "BIEG",
+"name": "Egilsstaðir Airport",
+"lat": 65.2833,
+"lon": -14.4014,
+"municipality": "Egilsstaðir",
+"country": "IS",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"BIHS": {
+"ident": "BIHS",
+"name": "Hrafnseyri Airport",
+"lat": 65.7572,
+"lon": -23.4614,
+"municipality": "Hrafnseyri",
+"country": "IS",
+"type": "small_airport",
+"source": "ourairports"
+},
+"BIIS": {
+"ident": "BIIS",
+"name": "Ísafjörður Airport",
+"lat": 66.0581,
+"lon": -23.1353,
+"municipality": "Ísafjörður",
+"country": "IS",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"BIKA": {
+"ident": "BIKA",
+"name": "Kaldármelar Airport",
+"lat": 64.7789,
+"lon": -22.2569,
+"municipality": "Kaldármelar",
+"country": "IS",
+"type": "small_airport",
+"source": "ourairports"
+},
+"BIRE": {
+"ident": "BIRE",
+"name": "Reykhólar Airport",
+"lat": 65.4526,
+"lon": -22.2061,
+"municipality": "Reykhólar",
+"country": "IS",
+"type": "small_airport",
+"source": "ourairports"
+},
+"BIRF": {
+"ident": "BIRF",
+"name": "Rif Airport",
+"lat": 64.9114,
+"lon": -23.8182,
+"municipality": "Rif",
+"country": "IS",
+"type": "small_airport",
+"source": "ourairports"
+},
+"BIRK": {
+"ident": "BIRK",
+"name": "Reykjavík Domestic Airport",
+"lat": 64.1287,
+"lon": -21.9376,
+"municipality": "Reykjavík",
+"country": "IS",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"BIRS": {
+"ident": "BIRS",
+"name": "Reykjanes Airport",
+"lat": 65.9142,
+"lon": -22.4214,
+"municipality": "Reykjanes",
+"country": "IS",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CBQ2": {
+"ident": "CBQ2",
+"name": "Fort Langley Airport",
+"lat": 49.1675,
+"lon": -122.555,
+"municipality": "Fort Langley",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CCH4": {
+"ident": "CCH4",
+"name": "Charlottetown Airport",
+"lat": 52.7658,
+"lon": -56.1124,
+"municipality": "Charlottetown",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CCK4": {
+"ident": "CCK4",
+"name": "St. Lewis (Fox Harbour) Airport",
+"lat": 52.3728,
+"lon": -55.6739,
+"municipality": "St. Lewis",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CLH3": {
+"ident": "CLH3",
+"name": "Long Harbour Airport",
+"lat": 48.8585,
+"lon": -123.4749,
+"municipality": "Long Harbour",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CYCG": {
+"ident": "CYCG",
+"name": "Castlegar/West Kootenay Regional Airport",
+"lat": 49.2964,
+"lon": -117.632,
+"municipality": "Castlegar",
+"country": "CA",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"CYCV": {
+"ident": "CYCV",
+"name": "Pretty Estates Resort Airport",
+"lat": 49.2524,
+"lon": -121.9458,
+"municipality": "Harrison Mills",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports:CA-0538"
+},
+"CYDC": {
+"ident": "CYDC",
+"name": "Princeton Airport",
+"lat": 49.4681,
+"lon": -120.511,
+"municipality": "Town of Princeton",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CYDF": {
+"ident": "CYDF",
+"name": "Deer Lake Airport",
+"lat": 49.2082,
+"lon": -57.3961,
+"municipality": "Deer Lake",
+"country": "CA",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"CYGR": {
+"ident": "CYGR",
+"name": "Îles-de-la-Madeleine Airport",
+"lat": 47.4252,
+"lon": -61.7786,
+"municipality": "Les Îles-de-la-Madeleine",
+"country": "CA",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"CYHE": {
+"ident": "CYHE",
+"name": "Hope Airport / FVRD Regional Airpark",
+"lat": 49.3689,
+"lon": -121.495,
+"municipality": "Hope",
+"country": "CA",
+"type": "small_airport",
+"source": "ourairports"
+},
+"CYPK": {
+"ident": "CYPK",
+"name": "Pitt Meadows Regional Airport",
+"lat": 49.2149,
+"lon": -122.7093,
+"municipality": "Pitt Meadows",
+"country": "CA",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"CYQI": {
+"ident": "CYQI",
+"name": "Yarmouth Airport",
+"lat": 43.8269,
+"lon": -66.0881,
+"municipality": "Yarmouth",
+"country": "CA",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"CYVR": {
+"ident": "CYVR",
+"name": "Vancouver International Airport",
+"lat": 49.1939,
+"lon": -123.184,
+"municipality": "Vancouver",
+"country": "CA",
+"type": "large_airport",
+"source": "ourairports"
+},
+"CYYJ": {
+"ident": "CYYJ",
+"name": "Victoria International Airport",
+"lat": 48.6472,
+"lon": -123.4278,
+"municipality": "Victoria",
+"country": "CA",
+"type": "large_airport",
+"source": "ourairports"
+},
+"EFVA": {
+"ident": "EFVA",
+"name": "Vaasa Airport",
+"lat": 63.0502,
+"lon": 21.7625,
+"municipality": "Vaasa",
+"country": "FI",
+"type": "large_airport",
+"source": "ourairports"
+},
+"EGPB": {
+"ident": "EGPB",
+"name": "Sumburgh Airport",
+"lat": 59.8789,
+"lon": -1.2956,
+"municipality": "Lerwick, Shetland",
+"country": "GB",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"EGPO": {
+"ident": "EGPO",
+"name": "Stornoway Airport",
+"lat": 58.2156,
+"lon": -6.3311,
+"municipality": "Stornoway, Western Isles",
+"country": "GB",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"EGPW": {
+"ident": "EGPW",
+"name": "Unst Airfield",
+"lat": 60.7467,
+"lon": -0.8538,
+"municipality": "Baltasound, Shetland Islands",
+"country": "GB",
+"type": "small_airport",
+"source": "ourairports"
+},
+"EKVG": {
+"ident": "EKVG",
+"name": "Vágar Airport",
+"lat": 62.0633,
+"lon": -7.2758,
+"municipality": "Vágar",
+"country": "FO",
+"type": "large_airport",
+"source": "ourairports"
+},
+"ENBR": {
+"ident": "ENBR",
+"name": "Bergen Airport, Flesland",
+"lat": 60.2934,
+"lon": 5.2181,
+"municipality": "Bergen",
+"country": "NO",
+"type": "large_airport",
+"source": "ourairports"
+},
+"ESNZ": {
+"ident": "ESNZ",
+"name": "Åre Östersund Airport",
+"lat": 63.1935,
+"lon": 14.5042,
+"municipality": "Östersund",
+"country": "SE",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"FA81": {
+"ident": "FA81",
+"name": "Tavernaero Park Airport",
+"lat": 25.0048,
+"lon": -80.5333,
+"municipality": "Tavernier",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"FD51": {
+"ident": "FD51",
+"name": "Summerland Key Cove Airport",
+"lat": 24.6588,
+"lon": -81.4453,
+"municipality": "Summerland Key",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"HOSPO": {
+"ident": "HOSPO",
+"name": "Hokkaido Spaceport",
+"lat": 42.5,
+"lon": 143.4418,
+"municipality": "Bisei",
+"country": "JP",
+"type": "small_airport",
+"source": "ourairports:JP-0052"
+},
+"KAAF": {
+"ident": "KAAF",
+"name": "Apalachicola Regional Airport",
+"lat": 29.7275,
+"lon": -85.0275,
+"municipality": "Apalachicola",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KABR": {
+"ident": "KABR",
+"name": "Aberdeen Regional Airport",
+"lat": 45.4491,
+"lon": -98.4218,
+"municipality": "Aberdeen",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KACY": {
+"ident": "KACY",
+"name": "Atlantic City International Airport",
+"lat": 39.4562,
+"lon": -74.5775,
+"municipality": "Atlantic City",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KADW": {
+"ident": "KADW",
+"name": "Joint Base Andrews",
+"lat": 38.8108,
+"lon": -76.867,
+"municipality": "Camp Springs",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KAMA": {
+"ident": "KAMA",
+"name": "Rick Husband Amarillo International Airport",
+"lat": 35.2179,
+"lon": -101.7064,
+"municipality": "Amarillo",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KAPS": {
+"ident": "KAPS",
+"name": "Port of South Louisiana Executive Regional Airport",
+"lat": 30.087,
+"lon": -90.5826,
+"municipality": "Reserve",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KAST": {
+"ident": "KAST",
+"name": "Astoria Regional Airport",
+"lat": 46.158,
+"lon": -123.879,
+"municipality": "Astoria",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KATL": {
+"ident": "KATL",
+"name": "Hartsfield Jackson Atlanta International Airport",
+"lat": 33.6367,
+"lon": -84.4281,
+"municipality": "Atlanta",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KBIH": {
+"ident": "KBIH",
+"name": "Eastern Sierra Regional Airport",
+"lat": 37.3731,
+"lon": -118.364,
+"municipality": "Bishop",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KBTM": {
+"ident": "KBTM",
+"name": "Bert Mooney Airport",
+"lat": 45.9548,
+"lon": -112.497,
+"municipality": "Butte",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KCKB": {
+"ident": "KCKB",
+"name": "North Central West Virginia Airport",
+"lat": 39.2966,
+"lon": -80.2281,
+"municipality": "Bridgeport",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KCOD": {
+"ident": "KCOD",
+"name": "Yellowstone Regional Airport",
+"lat": 44.5202,
+"lon": -109.024,
+"municipality": "Cody",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KDAG": {
+"ident": "KDAG",
+"name": "Barstow Daggett Airport",
+"lat": 34.8537,
+"lon": -116.787,
+"municipality": "Daggett",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KDCA": {
+"ident": "KDCA",
+"name": "Ronald Reagan Washington National Airport",
+"lat": 38.8521,
+"lon": -77.0377,
+"municipality": "Washington",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KDEN": {
+"ident": "KDEN",
+"name": "Denver International Airport",
+"lat": 39.86,
+"lon": -104.6738,
+"municipality": "Denver",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KDKK": {
+"ident": "KDKK",
+"name": "Chautauqua County-Dunkirk Airport",
+"lat": 42.4925,
+"lon": -79.2731,
+"municipality": "Dunkirk",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KDTN": {
+"ident": "KDTN",
+"name": "Shreveport Downtown Airport",
+"lat": 32.5402,
+"lon": -93.745,
+"municipality": "Shreveport",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KEAU": {
+"ident": "KEAU",
+"name": "Chippewa Valley Regional Airport",
+"lat": 44.8658,
+"lon": -91.4843,
+"municipality": "Eau Claire",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KEGE": {
+"ident": "KEGE",
+"name": "Eagle County Regional Airport",
+"lat": 39.6426,
+"lon": -106.918,
+"municipality": "Eagle",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KEYW": {
+"ident": "KEYW",
+"name": "Key West International Airport",
+"lat": 24.5561,
+"lon": -81.7596,
+"municipality": "Key West",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KFFX": {
+"ident": "KFFX",
+"name": "Fremont Municipal Airport",
+"lat": 43.4369,
+"lon": -85.9966,
+"municipality": "Fremont",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KFLD": {
+"ident": "KFLD",
+"name": "Fond du Lac County Airport",
+"lat": 43.7712,
+"lon": -88.4884,
+"municipality": "Fond du Lac",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KFVE": {
+"ident": "KFVE",
+"name": "Northern Aroostook Regional Airport",
+"lat": 47.2855,
+"lon": -68.3128,
+"municipality": "Frenchville",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KGJT": {
+"ident": "KGJT",
+"name": "Grand Junction Regional Airport",
+"lat": 39.1267,
+"lon": -108.5294,
+"municipality": "Grand Junction",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KGKT": {
+"ident": "KGKT",
+"name": "Gatlinburg-Pigeon Forge Airport",
+"lat": 35.8578,
+"lon": -83.5287,
+"municipality": "Sevierville",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KGLS": {
+"ident": "KGLS",
+"name": "Scholes International At Galveston Airport",
+"lat": 29.2653,
+"lon": -94.8604,
+"municipality": "Galveston",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KGWS": {
+"ident": "KGWS",
+"name": "Sumers Airpark",
+"lat": 39.5061,
+"lon": -107.3092,
+"municipality": "Glenwood Springs",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KIAG": {
+"ident": "KIAG",
+"name": "Niagara Falls International Airport",
+"lat": 43.1073,
+"lon": -78.9462,
+"municipality": "Niagara Falls",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KIYA": {
+"ident": "KIYA",
+"name": "Abbeville Chris Crusta Memorial Airport",
+"lat": 29.9758,
+"lon": -92.0842,
+"municipality": "Abbeville",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KJAC": {
+"ident": "KJAC",
+"name": "Jackson Hole Airport",
+"lat": 43.6073,
+"lon": -110.738,
+"municipality": "Jackson",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KJSV": {
+"ident": "KJSV",
+"name": "Sallisaw Municipal Airport",
+"lat": 35.4382,
+"lon": -94.8028,
+"municipality": "Sallisaw",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KLAA": {
+"ident": "KLAA",
+"name": "Southeast Colorado Regional Airport",
+"lat": 38.0664,
+"lon": -102.6914,
+"municipality": "Lamar",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KLEB": {
+"ident": "KLEB",
+"name": "Lebanon Municipal Airport",
+"lat": 43.6261,
+"lon": -72.3042,
+"municipality": "Lebanon",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KLNN": {
+"ident": "KLNN",
+"name": "Lake County Executive Airport",
+"lat": 41.684,
+"lon": -81.3897,
+"municipality": "Willoughby",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KLZU": {
+"ident": "KLZU",
+"name": "Gwinnett County Briscoe Field",
+"lat": 33.9781,
+"lon": -83.9624,
+"municipality": "Lawrenceville",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KMLT": {
+"ident": "KMLT",
+"name": "Millinocket Municipal Airport",
+"lat": 45.6478,
+"lon": -68.6856,
+"municipality": "Millinocket",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KMTH": {
+"ident": "KMTH",
+"name": "Florida Keys Marathon International Airport",
+"lat": 24.726,
+"lon": -81.0514,
+"municipality": "Marathon",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KMTP": {
+"ident": "KMTP",
+"name": "Montauk Airport",
+"lat": 41.0765,
+"lon": -71.9208,
+"municipality": "Montauk",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KNEW": {
+"ident": "KNEW",
+"name": "Lakefront Airport",
+"lat": 30.0424,
+"lon": -90.0283,
+"municipality": "New Orleans",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KNQX": {
+"ident": "KNQX",
+"name": "Naval Air Station Key West/Boca Chica Field",
+"lat": 24.5758,
+"lon": -81.6889,
+"municipality": "Key West",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KOKC": {
+"ident": "KOKC",
+"name": "OKC Will Rogers World Airport",
+"lat": 35.3934,
+"lon": -97.5982,
+"municipality": "Oklahoma City",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KOLM": {
+"ident": "KOLM",
+"name": "Olympia Regional Airport",
+"lat": 46.9694,
+"lon": -122.903,
+"municipality": "Olympia",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KOTH": {
+"ident": "KOTH",
+"name": "Southwest Oregon Regional Airport",
+"lat": 43.4171,
+"lon": -124.246,
+"municipality": "North Bend",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KPHK": {
+"ident": "KPHK",
+"name": "Palm Beach County Glades Airport",
+"lat": 26.785,
+"lon": -80.6934,
+"municipality": "Pahokee",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KPVC": {
+"ident": "KPVC",
+"name": "Provincetown Municipal Airport",
+"lat": 42.0719,
+"lon": -70.2214,
+"municipality": "Provincetown",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KRAP": {
+"ident": "KRAP",
+"name": "Rapid City Regional Airport",
+"lat": 44.0453,
+"lon": -103.057,
+"municipality": "Rapid City",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KRIF": {
+"ident": "KRIF",
+"name": "Richfield Municipal Airport",
+"lat": 38.7341,
+"lon": -112.1016,
+"municipality": "Richfield",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KRIL": {
+"ident": "KRIL",
+"name": "Garfield County Regional Airport",
+"lat": 39.5263,
+"lon": -107.727,
+"municipality": "Rifle",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KRKD": {
+"ident": "KRKD",
+"name": "Knox County Regional Airport",
+"lat": 44.0601,
+"lon": -69.0992,
+"municipality": "Rockland",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KSAV": {
+"ident": "KSAV",
+"name": "Savannah Hilton Head International Airport",
+"lat": 32.1266,
+"lon": -81.2,
+"municipality": "Savannah",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KSGJ": {
+"ident": "KSGJ",
+"name": "Northeast Florida Regional Airport",
+"lat": 29.9592,
+"lon": -81.3398,
+"municipality": "St Augustine",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KSGU": {
+"ident": "KSGU",
+"name": "St George Regional Airport",
+"lat": 37.0364,
+"lon": -113.5103,
+"municipality": "St George",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KSHR": {
+"ident": "KSHR",
+"name": "Sheridan County Airport",
+"lat": 44.7692,
+"lon": -106.98,
+"municipality": "Sheridan",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KSPF": {
+"ident": "KSPF",
+"name": "Black Hills Airport-Clyde Ice Field",
+"lat": 44.4803,
+"lon": -103.783,
+"municipality": "Spearfish",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KSTP": {
+"ident": "KSTP",
+"name": "Saint Paul Downtown Holman Field",
+"lat": 44.9348,
+"lon": -93.06,
+"municipality": "Saint Paul",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KSYR": {
+"ident": "KSYR",
+"name": "Syracuse Hancock International Airport",
+"lat": 43.1112,
+"lon": -76.1063,
+"municipality": "Syracuse",
+"country": "US",
+"type": "large_airport",
+"source": "ourairports"
+},
+"KTVL": {
+"ident": "KTVL",
+"name": "Lake Tahoe Airport",
+"lat": 38.8939,
+"lon": -119.995,
+"municipality": "South Lake Tahoe",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KVGC": {
+"ident": "KVGC",
+"name": "Hamilton Municipal Airport",
+"lat": 42.8438,
+"lon": -75.5614,
+"municipality": "Hamilton",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KWYS": {
+"ident": "KWYS",
+"name": "Yellowstone Airport",
+"lat": 44.6884,
+"lon": -111.118,
+"municipality": "West Yellowstone",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"KX07": {
+"ident": "KX07",
+"name": "Lake Wales Municipal Airport",
+"lat": 27.8938,
+"lon": -81.6204,
+"municipality": "Lake Wales",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"KYIP": {
+"ident": "KYIP",
+"name": "Willow Run Airport",
+"lat": 42.2379,
+"lon": -83.5304,
+"municipality": "Detroit",
+"country": "US",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"O46": {
+"ident": "O46",
+"name": "Weed Airport",
+"lat": 41.4808,
+"lon": -122.4548,
+"municipality": "Weed",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"P20": {
+"ident": "P20",
+"name": "Avi Suquilla Airport",
+"lat": 34.1489,
+"lon": -114.2684,
+"municipality": "Parker",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"RJAN": {
+"ident": "RJAN",
+"name": "Niijima Airport",
+"lat": 34.3694,
+"lon": 139.269,
+"municipality": "Niijima Village",
+"country": "JP",
+"type": "small_airport",
+"source": "ourairports"
+},
+"RJAZ": {
+"ident": "RJAZ",
+"name": "Kozushima Airport",
+"lat": 34.19,
+"lon": 139.134,
+"municipality": "Kozushima",
+"country": "JP",
+"type": "small_airport",
+"source": "ourairports"
+},
+"RJCK": {
+"ident": "RJCK",
+"name": "Kushiro Airport",
+"lat": 43.041,
+"lon": 144.193,
+"municipality": "Kushiro",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJCO": {
+"ident": "RJCO",
+"name": "Sapporo Okadama Airport",
+"lat": 43.1174,
+"lon": 141.3813,
+"municipality": "Sapporo",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJER": {
+"ident": "RJER",
+"name": "Rishiri Airport",
+"lat": 45.242,
+"lon": 141.186,
+"municipality": "Rishiri",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJFR": {
+"ident": "RJFR",
+"name": "Kitakyushu Airport",
+"lat": 33.8459,
+"lon": 131.035,
+"municipality": "Kitakyushu",
+"country": "JP",
+"type": "large_airport",
+"source": "ourairports"
+},
+"RJGG": {
+"ident": "RJGG",
+"name": "Chubu Centrair International Airport",
+"lat": 34.8584,
+"lon": 136.805,
+"municipality": "Tokoname",
+"country": "JP",
+"type": "large_airport",
+"source": "ourairports"
+},
+"RJNW": {
+"ident": "RJNW",
+"name": "Noto Satoyama Airport",
+"lat": 37.2931,
+"lon": 136.962,
+"municipality": "Wajima",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJSS": {
+"ident": "RJSS",
+"name": "Sendai Airport",
+"lat": 38.1397,
+"lon": 140.917,
+"municipality": "Natori",
+"country": "JP",
+"type": "large_airport",
+"source": "ourairports"
+},
+"RJTH": {
+"ident": "RJTH",
+"name": "Hachijojima Airport",
+"lat": 33.1148,
+"lon": 139.7856,
+"municipality": "Hachijojima",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJTO": {
+"ident": "RJTO",
+"name": "Oshima Airport",
+"lat": 34.782,
+"lon": 139.36,
+"municipality": "Izu Oshima",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJTQ": {
+"ident": "RJTQ",
+"name": "Miyakejima Airport",
+"lat": 34.0736,
+"lon": 139.56,
+"municipality": "Miyakejima",
+"country": "JP",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"RJTT": {
+"ident": "RJTT",
+"name": "Tokyo Haneda International Airport",
+"lat": 35.5497,
+"lon": 139.787,
+"municipality": "Tokyo",
+"country": "JP",
+"type": "large_airport",
+"source": "ourairports"
+},
+"RKSI": {
+"ident": "RKSI",
+"name": "Incheon International Airport",
+"lat": 37.4691,
+"lon": 126.451,
+"municipality": "Seoul",
+"country": "KR",
+"type": "large_airport",
+"source": "ourairports"
+},
+"UHWW": {
+"ident": "UHWW",
+"name": "Vladivostok International Airport",
+"lat": 43.3963,
+"lon": 132.1482,
+"municipality": "Artyom",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"UIAA": {
+"ident": "UIAA",
+"name": "Chita-Kadala International Airport",
+"lat": 52.0248,
+"lon": 113.3058,
+"municipality": "Chita",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"UIII": {
+"ident": "UIII",
+"name": "Irkutsk International Airport",
+"lat": 52.2667,
+"lon": 104.3956,
+"municipality": "Irkutsk",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"ULAH": {
+"ident": "ULAH",
+"name": "Vaskovo Airport",
+"lat": 64.4417,
+"lon": 40.4217,
+"municipality": "Arkhangelsk",
+"country": "RU",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"ULMM": {
+"ident": "ULMM",
+"name": "Emperor Nicholas II Murmansk Airport",
+"lat": 68.7817,
+"lon": 32.7508,
+"municipality": "Murmansk",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"UNKL": {
+"ident": "UNKL",
+"name": "Krasnoyarsk International Airport",
+"lat": 56.1757,
+"lon": 92.4858,
+"municipality": "Krasnoyarsk",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"USDD": {
+"ident": "USDD",
+"name": "Salekhard Airport",
+"lat": 66.5908,
+"lon": 66.611,
+"municipality": "Salekhard",
+"country": "RU",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"USMU": {
+"ident": "USMU",
+"name": "Novy Urengoy Airport",
+"lat": 66.0694,
+"lon": 76.5203,
+"municipality": "Novy Urengoy",
+"country": "RU",
+"type": "medium_airport",
+"source": "ourairports"
+},
+"USNN": {
+"ident": "USNN",
+"name": "Nizhnevartovsk Airport",
+"lat": 60.9493,
+"lon": 76.4836,
+"municipality": "Nizhnevartovsk",
+"country": "RU",
+"type": "large_airport",
+"source": "ourairports"
+},
+"W29": {
+"ident": "W29",
+"name": "Bay Bridge Airport",
+"lat": 38.9764,
+"lon": -76.3296,
+"municipality": "Stevensville",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"Y63": {
+"ident": "Y63",
+"name": "Elbow Lake Municipal - Pride of the Prairie Airport",
+"lat": 45.9847,
+"lon": -95.9917,
+"municipality": "Elbow Lake",
+"country": "US",
+"type": "small_airport",
+"source": "ourairports"
+},
+"ZBLA": {
+"ident": "ZBLA",
+"name": "Hulunbuir Hailar Airport",
+"lat": 49.2086,
+"lon": 119.8223,
+"municipality": "Hailar",
+"country": "CN",
+"type": "large_airport",
+"source": "ourairports"
+}
+}

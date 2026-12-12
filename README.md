@@ -15,7 +15,9 @@ on to **Incheon (RKSI)**.
 | --- | --- |
 | `legs.json` | The full log, ordered by `seq`. Canonical. |
 | `legs.csv` | The same rows, flattened for spreadsheets. `via` is space-separated. |
+| `airports.json` | Coordinates for every identifier the log uses, keyed by that identifier. Enough to plot the route without a network call. |
 | `index.html` | A plain table view, published via GitHub Pages. |
+| `HANDOFF.md` | What to know before building anything on this — identifier traps, logbook quirks, and what was learned building the map. Read it first. |
 
 ## Schema
 
