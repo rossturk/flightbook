@@ -1,0 +1,108 @@
+seq,date,aircraft,from,via,to,minutes,note
+5,2026-10-04,HJet HA420,KFVE,,KMLT,,flown but not captured in sim logbook
+10,2026-10-04,Citation CJ4,KMLT,,KRKD,,
+20,2026-10-04,Citation CJ4,KRKD,,KLEB,,
+30,2026-10-04,HJet HA420,KLEB,,KVGC,,
+40,2026-10-05,HJet HA420,KVGC,,KSYR,,reconstructed - not in sim logbook
+50,2026-10-05,HJet HA420,KSYR,,KIAG,,
+60,2026-10-06,JMB Vertigo,KIAG,,KDKK,,
+70,2026-10-06,HJet HA420,KDKK,,KLNN,,
+80,2026-10-06,HJet HA420,KLNN,,KYIP,,
+90,2026-10-07,HJet HA420,KYIP,,KFFX,,
+100,2026-10-07,HJet HA420,KFFX,,KFLD,,
+101,2026-10-07,HJet HA420,KFLD,,KEAU,,
+102,2026-10-07,HJet HA420,KEAU,,KSTP,,
+140,2026-10-07,HJet HA420,KSTP,,Y63,,
+150,2026-10-07,HJet HA420,Y63,,KABR,,
+160,2026-10-08,Citation Longitude,KABR,,KRAP,,
+170,2026-10-09,JMB Vertigo,KRAP,,KSPF,,
+180,2026-10-09,HJet HA420,KSPF,,KSHR,,
+190,2026-10-09,HJet HA420,KSHR,,KCOD,,
+200,2026-10-09,HJet HA420,KCOD,,KJAC,,
+210,2026-10-10,Delmonte Fanracer,KJAC,,KWYS,,
+220,2026-10-10,HJet HA420,KWYS,,KBTM,,
+230,2026-10-10,HJet HA420,KBTM,,8S1,,
+240,2026-10-10,HJet HA420,8S1,,CYCG,,
+250,2026-10-10,HJet HA420,CYCG,,CYDC,,
+260,2026-10-11,Delmonte Fanracer,CYDC,CYHE,CYCV,,touch and go at Hope; Pretty Estates / Sandpiper Resort at the end
+270,2026-10-11,Delmonte Fanracer,CYCV,CBQ2 CYPK CYVR,CLH3,,"touch and gos at Fort Langley, Pitt Meadows and YVR on the way down the Fraser"
+280,2026-10-11,Delmonte Fanracer,CLH3,,CYYJ,,
+290,2026-10-11,HJet HA420,CYYJ,,KOLM,,back into the States; the length of Puget Sound
+300,2026-10-12,HJet HA420,KOLM,,5WA8,,reconstructed - not in the sim logbook
+310,2026-10-12,Delmonte Fanracer,5WA8,,KAST,,"Hogan's Corner, Hoquiam - Washington coast"
+320,2026-10-12,HJet HA420,KAST,,KOTH,42,"whole Oregon coast in one run, Newport skipped"
+330,2026-10-13,HJet HA420,KOTH,,O46,,"Weed, at the foot of Shasta"
+340,2026-10-14,HJet HA420,O46,,KTVL,,reconstructed - no logbook row between Weed and Tahoe
+350,2026-10-14,HJet HA420,KTVL,,KBIH,29,down the east side of the Sierra into the Owens Valley
+360,2026-10-14,Edgley Optica,KBIH,,6JUYH,28,"Coyote Flats, 9,988 ft - one of the highest strips in the US"
+370,2026-10-15,Edgley Optica,6JUYH,,2O7,18,over the Inyos into the Owens Valley
+380,2026-10-15,HJet HA420,2O7,,KDAG,37,transit south out of the Owens Valley into the Mojave
+390,2026-10-15,HJet HA420,KDAG,,P20,,"Avi Suquilla, Parker AZ - on the Colorado"
+400,2026-10-16,HJet HA420,P20,,KSGU,,up the Colorado and the Virgin River gorge into red rock
+410,2026-10-16,HJet HA420,KSGU,,KRIF,40,central Utah - picks up I-70 near its western end at Cove Fort
+420,2026-10-16,Citation CJ4,KRIF,,KGJT,31,I-70 east across the San Rafael Swell and the Book Cliffs
+430,2026-10-17,Diamond DA62,KGJT,,KRIL,,I-70 east up the Colorado to Rifle
+440,2026-10-17,Delmonte Fanracer,KRIL,KGWS KEGE,KDEN,54,"the whole I-70 mountain corridor - Glenwood Canyon, Vail Pass, Loveland - with touch and gos at Glenwood Springs and Eagle"
+450,2026-10-17,HJet HA420,KDEN,,KLAA,,reconstructed - no logbook row between Denver and Lamar
+460,2026-10-17,HJet HA420,KLAA,,KAMA,,southeast across the high plains into the Texas panhandle
+470,2026-10-18,Citation CJ4,KAMA,,KOKC,,east off the Llano Estacado into Oklahoma
+480,2026-10-18,HJet HA420,KOKC,,KJSV,35,"Sallisaw, on the Arkansas River - back on water"
+490,2026-10-18,HJet HA420,KJSV,,KDTN,38,south into Louisiana; Shreveport sits on the Red River
+500,2026-10-19,HJet HA420,KDTN,,KGLS,51,southwest off the Red River to the Texas coast - Galveston
+510,2026-10-19,HJet HA420,KGLS,,KIYA,45,"east along the Gulf, across the Sabine and Vermilion into Cajun country"
+520,2026-10-19,Delmonte Fanracer,KIYA,,KAPS,28,"over the Atchafalaya basin to Reserve, on the Mississippi above New Orleans"
+525,2026-10-20,HJet HA420,KAPS,,KNEW,,"down the German Coast to Lakefront - went missed off the south arrival at ~500 ft, replanned in the cockpit and landed the opposite runway. Never made it into the sim logbook."
+530,2026-10-20,HJet HA420,KNEW,,KAAF,52,east along the Gulf coast and the panhandle to Apalachicola
+540,2026-10-20,Citation CJ4,KAAF,,KEYW,74,straight out across the Gulf. Key West. Arrival.
+550,2026-10-21,Delmonte Fanracer,KEYW,KNQX 7FA1 FD51 KMTH FA81,07FA,31,"up the chain stopping at every field - Boca Chica, Sugar Loaf Shores, Summerland Key, Marathon, Tavernaero Park - and on to Ocean Reef at the top of Key Largo"
+560,2026-10-21,HJet HA420,07FA,,KPHK,22,"inland over the Everglades to Pahokee, on the southeast shore of Okeechobee"
+570,2026-10-21,HJet HA420,KPHK,,KX07,24,north off the lake into the ridge country at Lake Wales
+580,2026-10-21,HJet HA420,KX07,,KSGJ,36,straight over Orlando and on to St Augustine - flew over your own house
+590,2026-10-22,HJet HA420,KSGJ,,KSAV,33,up the Georgia coast to Savannah
+600,2026-10-22,HJet HA420,KSAV,,KATL,42,"inland off the coast to Hartsfield - busiest airport on earth, a long way from Sugar Loaf Shores"
+610,2026-10-23,Edgley Optica,KATL,,KLZU,,"northeast out of Hartsfield to Briscoe Field - two simulated engine-outs on the way, both put down on the highway. Never made the sim logbook."
+620,2026-10-23,HJet HA420,KLZU,,KGKT,29,up into the Smokies - Gatlinburg sits in the valley under the national park
+630,2026-10-25,HJet HA420,KGKT,,KCKB,64,the long way up the Appalachians in one run - Smokies to the West Virginia ridges
+640,2026-10-27,HJet HA420,KCKB,,KDCA,,east off the ridges into the Potomac basin and down to National
+643,2026-10-27,Delmonte Fanracer,KDCA,KADW,W29,,"down the Potomac to Andrews, then northeast out to Kent Island - Bay Bridge Airport sits at the eastern end of the span"
+646,2026-10-27,HJet HA420,W29,,KACY,,across the Delmarva to Atlantic City
+650,2026-10-27,HJet HA420,KACY,,KMTP,34,out over the Atlantic off the Jersey shore and across to the end of Long Island
+660,2026-10-27,HJet HA420,KMTP,,KPVC,25,"north across the sound and round the hook to Provincetown, right at the tip of the Cape"
+670,2026-10-28,HJet HA420,KPVC,,CYQI,,straight across the Gulf of Maine to Nova Scotia - skipped the Maine coast entirely and left the country by water
+680,2026-10-29,HJet HA420,CYQI,,CYGR,58,"round the end of Nova Scotia and out into the Gulf of St Lawrence - the Magdalen Islands, a sandbar archipelago a hundred miles from anywhere"
+690,2026-10-30,HJet HA420,CYGR,,CYDF,40,"east across the Gulf to Newfoundland, in under the Long Range Mountains"
+700,2026-10-30,HJet HA420,CYDF,,CCK4,51,"north across the Strait of Belle Isle into Labrador - St Lewis, Fox Harbour, easternmost settlement on the North American mainland. Gravel. 35 kt crosswind, the RNAV put us over a bluff and offset from the strip, went TOGA, got it visually, pulled everything back and landed long - off the end into the grass. Made it."
+710,2026-10-30,Delmonte Fanracer,CCK4,,CCH4,10,"twenty-nine miles up the Labrador coast to Charlottetown - another outport, another gravel strip"
+720,2026-10-30,Citation CJ4,CCH4,,BGBW,93,"THE CROSSING. Six hundred and twelve miles of Labrador Sea from a gravel strip in Labrador to Narsarsuaq, up a fjord in southern Greenland. Bluie West One, built 1941. Left North America."
+730,2026-11-02,HJet HA420,BGBW,,BGKK,63,"northeast over the southern icecap to the east coast - Kulusuk, on its island off Ammassalik"
+740,2026-11-02,HJet HA420,BGKK,,BIBD,58,"the Denmark Strait - 336 miles to Bildudalur, a strip at the head of a fjord in the Icelandic Westfjords. Launched once, ran the fuel numbers airborne, didn't like them and returned to Kulusuk (48 min). Went again an hour later and made it. Greenland behind, Europe ahead"
+750,2026-11-03,Delmonte Fanracer,BIBD,BIHS BIIS BIRS BIRE BIRF BIKA,BIRK,,"the long way down - Hrafnseyri, up to Isafjordur, east along the Djup to Reykjanes, south over Breidafjordur to Reykholar, out to Rif on the tip of Snaefellsnes, then Kaldarmelar and into Reykjavik city. 207 miles of fjord flying to cover 100"
+760,2026-11-03,HJet HA420,BIRK,,BIEG,49,straight across Iceland - the interior highlands and the north edge of Vatnajokull - to Egilsstadir on the east coast
+770,2026-11-05,HJet HA420,BIEG,,EKVG,63,"southeast out of Iceland to Vagar - one runway in a valley between two fjords, and the last real water on the route"
+780,2026-11-06,HJet HA420,EKVG,,EGPW,,reconstructed - no logbook row between the Faroes and Unst. 201 miles southeast to the northernmost airfield in Britain
+790,2026-11-06,Delmonte Fanracer,EGPW,,EGPB,25,down the length of Shetland from Unst to Sumburgh
+800,2026-11-06,HJet HA420,EGPB,,EGPO,47,"southwest across the top of Scotland to Stornoway, on Lewis in the Outer Hebrides"
+810,2026-11-08,Citation CJ4,EGPO,,ENBR,66,"the North Sea - Outer Hebrides to Bergen, 375 miles. Mainland Europe"
+820,2026-11-09,Citation CJ4,ENBR,,ESNZ,56,"east over the Norwegian mountains into Sweden - Ostersund, on Storsjon in Jamtland"
+830,2026-11-09,HJet HA420,ESNZ,,EFVA,44,"across the Gulf of Bothnia to Vaasa. Finland - and the narrowest point of the gulf, 50 miles of water"
+840,2026-11-09,Citation Longitude,EFVA,,ULMM,,"direct across Finland and Lapland into Russia - 436 miles, skipped the lot. Murmansk is the largest city anywhere above the Arctic Circle"
+850,2026-11-11,HJet HA420,ULMM,,ULAH,,"down the Kola Peninsula and across the White Sea to Vaskovo, the small field southwest of Arkhangelsk rather than Talagi"
+860,2026-11-13,Citation Longitude,ULAH,,USDD,,"659 miles east across the taiga to Salekhard, the only city sitting exactly on the Arctic Circle. Never made the logbook"
+870,2026-11-13,HJet HA420,USDD,,USMU,51,"east over the Ob and into the Yamal gas country - Novy Urengoy, a city built out of nothing in the 1970s on permafrost"
+880,2026-11-15,Citation Longitude,USMU,,USNN,54,"straight south out of the Arctic into the West Siberian oil fields at Nizhnevartovsk, on the Ob"
+890,2026-11-15,Citation Longitude,USNN,,UNKL,91,"575 miles southeast across the West Siberian Plain to Krasnoyarsk, on the Yenisei - and onto the Trans-Siberian line"
+900,2026-11-18,Citation Longitude,UNKL,,UIII,,"southeast to Irkutsk and Lake Baikal - deepest lake in the world, a fifth of all the unfrozen fresh water there is. Second attempt; the first run at Ulan-Ude died at the FAF when the internet dropped"
+910,2026-11-19,HJet HA420,UIII,,UIAA,70,"round the southern end of Baikal and east into Transbaikal - Chita, on the old tea road to China"
+920,2026-11-22,Citation Longitude,UIAA,,ZBLA,56,"southeast over the border into Inner Mongolia - Hailar, out on the Hulunbuir grassland. China"
+930,2026-11-22,Citation Longitude,ZBLA,,UHWW,87,"618 miles east across Manchuria and back into Russia - Vladivostok, end of the Trans-Siberian and the Pacific at last"
+940,2026-11-24,Citation Longitude,UHWW,,RJER,61,"403 miles across the Sea of Japan to Rishiri - a volcanic island off the northwest tip of Hokkaido, one runway and a 5,600 ft cone in the middle. Japan"
+950,2026-11-24,Citation Longitude,RJER,,RJCK,35,"southeast across the whole width of Hokkaido to Kushiro, on the Pacific side"
+960,2026-11-25,JMB Vertigo,RJCK,HOSPO,RJCO,33,"south to the Hokkaido Spaceport at Taiki, then west to Okadama, the small field inside Sapporo rather than New Chitose. Third outing ever for the Vertigo and the first since the Black Hills"
+970,2026-11-25,HJet HA420,RJCO,,RJSS,71,south off Hokkaido over the Tsugaru Strait and down the Tohoku coast to Sendai. Honshu
+980,2026-11-30,HJet HA420,RJSS,,RJTT,53,"down the Tohoku coast into Haneda, through the busiest airspace in Japan"
+990,2026-11-30,Citation CJ4,RJTT,,RJTH,31,"146 miles south out of Tokyo Bay to Hachijojima, the far end of the Izu chain - a volcano with a runway across its waist"
+1000,2026-11-30,JMB Vertigo,RJTH,RJTQ RJAZ RJAN,RJTO,,"back up the Izu islands in the Vertigo, landing at every airfield in the chain - Miyakejima, Kozushima, Niijima, then Oshima. 141 miles of volcanic islands in the Philippine Sea"
+1010,2026-12-02,HJet HA420,RJTO,,RJNW,46,"northwest clean across Honshu to Noto, out on the peninsula on the Sea of Japan side"
+1020,2026-12-02,HJet HA420,RJNW,,RJGG,35,"back southeast over the Japanese Alps to Chubu Centrair, on its own island in Ise Bay"
+1030,2026-12-11,Citation Longitude,RJGG,,RJFR,69,"292 miles west down the length of the Inland Sea to Kitakyushu, at the far end of Honshu on the Kanmon Strait. The airport is on its own island in the Suo Sea, a bridge off Kokura - a 24-hour runway, which is why the night freight lives there"
+1040,2026-12-12,HJet HA420,RJFR,,RKSI,72,"312 miles across the Korea Strait and northwest over the peninsula to Incheon, out on the Yellow Sea west of Seoul. Korea, and off Japan after a month of it"
