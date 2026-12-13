@@ -16,7 +16,9 @@ on to **Incheon (RKSI)**.
 | `legs.json` | The full log, ordered by `seq`. Canonical. |
 | `legs.csv` | The same rows, flattened for spreadsheets. `via` is space-separated. |
 | `airports.json` | Coordinates for every identifier the log uses, keyed by that identifier. Enough to plot the route without a network call. |
-| `index.html` | A plain table view, published via GitHub Pages. |
+| `index.html` | The browsing view, published via GitHub Pages: a day-by-day journal beside a zoomable map of the route, with replay, a flying calendar, milestones, superlatives and a border-by-border strip. Filters, units and the selected leg live in the URL (`?q=fjord&unit=km#leg-750`). Loads d3 from jsDelivr; everything else is local. Press `?` on the page for keyboard shortcuts. |
+| `world.json` | Basemap: `world-atlas@2.0.2` `countries-50m`, decoded to GeoJSON, rounded to 2 dp, Antarctica dropped, each country tagged with its ISO alpha-2 code (`properties.cc`) so visited countries can be shaded. |
+| `justfile` | `just run` serves the folder locally and opens the page (the page fetches its JSON, so `file://` won't work). |
 | `HANDOFF.md` | What to know before building anything on this — identifier traps, logbook quirks, and what was learned building the map. Read it first. |
 
 ## Schema

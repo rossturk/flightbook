@@ -4,131 +4,1229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>flightbook</title>
+<meta name="description" content="A hop-by-hop Microsoft Flight Simulator 2024 log: one continuous chain of legs, flown in real time and in order, from Frenchville, Maine the long way round.">
+<meta property="og:title" content="flightbook">
+<meta property="og:description" content="One continuous chain of legs in MSFS 2024, flown in real time and in order, from Frenchville, Maine the long way round.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1e23'/%3E%3Cpath d='M6 22 C12 8 20 8 26 14' fill='none' stroke='%2384b9f3' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='22' r='3' fill='%23f47230'/%3E%3Ccircle cx='26' cy='14' r='3' fill='%23f47230'/%3E%3C/svg%3E">
 <style>
   :root{
-    --ink:#16181d; --dim:#6b7280; --rule:#e3e5ea; --bg:#fbfbf9;
-    --accent:#b4531f; --chip:#f0f0ec;
+    color-scheme: light;
+    --bg:#f7f5f0; --panel:#fffdf9; --ink:#1c1e23; --dim:#62666e; --faint:#8e9198;
+    --rule:#e2ded4; --chip:#efebe2;
+    --ocean:#d9e3e6; --land:#eeece5; --land-v:#fdfbf6; --border:#c9c5ba; --grat:#cdd8db;
+    --sel:#e8642a; --dot:#1c1e23; --mark:#ffe3a3;
+    --r0:#84b9f3; --r1:#0e3d7e;
+    --shadow:rgba(0,0,0,.25);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  :root[data-theme=dark]{
+    color-scheme: dark;
+    --bg:#121417; --panel:#181b1f; --ink:#e8e7e3; --dim:#a0a5ad; --faint:#737882;
+    --rule:#2a2e35; --chip:#22262c;
+    --ocean:#0b0e11; --land:#1a1e23; --land-v:#29303a; --border:#3a4049; --grat:#171b20;
+    --sel:#f08a4b; --dot:#e8e7e3; --mark:#5a4512;
+    --r0:#1b64be; --r1:#b6d5f8;
+    --shadow:rgba(0,0,0,.6);
   }
   @media (prefers-color-scheme: dark){
-    :root{ --ink:#e8e8e4; --dim:#8d929c; --rule:#2a2d34; --bg:#131519;
-           --accent:#e08a4e; --chip:#1e2127; }
+    :root:not([data-theme=light]){
+      color-scheme: dark;
+      --bg:#121417; --panel:#181b1f; --ink:#e8e7e3; --dim:#a0a5ad; --faint:#737882;
+      --rule:#2a2e35; --chip:#22262c;
+      --ocean:#0b0e11; --land:#1a1e23; --land-v:#29303a; --border:#3a4049; --grat:#171b20;
+      --sel:#f08a4b; --dot:#e8e7e3; --mark:#5a4512;
+      --r0:#1b64be; --r1:#b6d5f8;
+      --shadow:rgba(0,0,0,.6);
+    }
   }
   *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font:15px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:4px}
+  mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+  .btn{border:1px solid var(--rule);background:transparent;border-radius:7px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--dim)}
+  .btn:hover{border-color:var(--dim);color:var(--ink)}
+  .seg{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+  .seg button{border:0;background:transparent;padding:3px 9px;font:12px var(--mono);cursor:pointer;color:var(--dim)}
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+  /* ---------- masthead ---------- */
+  .mast{padding:44px 32px 28px;max-width:1500px;margin:0 auto;position:relative}
+  .theme{position:absolute;top:38px;right:32px}
+  .eyebrow{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  h1{font:400 clamp(30px,4.4vw,54px)/1.08 var(--serif);margin:12px 0 14px;letter-spacing:-.01em}
+  h1 .arrow{color:var(--sel)}
+  .lede{font:17px/1.55 var(--serif);color:var(--dim);max-width:70ch;margin:0 0 22px}
+  .globe{margin:0 0 26px;max-width:70ch}
+  .globe .track{height:6px;border-radius:3px;background:var(--chip);position:relative;overflow:hidden}
+  .globe .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--r0),var(--r1));border-radius:3px}
+  .globe .lbl{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--faint);margin-top:6px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .stat{padding:16px 18px 16px 0}
+  .stat + .stat{padding-left:18px;border-left:1px solid var(--rule)}
+  .stat b{display:block;font:500 26px/1.15 var(--mono);letter-spacing:-.02em}
+  .stat span{display:block;color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+  .stat small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+
+  /* ---------- split layout ---------- */
+  .split{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;max-width:1500px;margin:0 auto;padding:0 32px}
+  .journal{padding:0 28px 80px 0;min-width:0}
+  .chart{position:sticky;top:0;height:100vh;padding:18px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+
+  .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 0 10px;border-bottom:1px solid var(--rule)}
+  .search{position:relative}
+  .search input{width:100%;padding:9px 34px 9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:inherit;font:inherit}
+  .search input:focus{outline:2px solid var(--sel);outline-offset:-1px}
+  .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px var(--mono);color:var(--faint);border:1px solid var(--rule);border-radius:4px;padding:0 5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:1px solid var(--rule);background:transparent;border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer;color:var(--dim)}
+  .chip:hover{border-color:var(--dim)}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip i{font-style:normal;opacity:.6;margin-left:4px}
+  .row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .count{font-size:12px;color:var(--faint);flex:1;min-width:0}
+  .count a{color:var(--sel);cursor:pointer;text-decoration:none;margin-left:6px}
+  .where{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-top:8px;min-height:14px}
+
+  .day h3{font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:26px 0 4px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+  .day h3:hover span{color:var(--ink)}
+  .day h3 em{font-style:normal;color:var(--faint);font-weight:500}
+  .rest{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;font-style:italic;margin:26px 0 0}
+  .rest::before,.rest::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+  .ms{margin:10px 0;padding:9px 14px;border-radius:10px;background:var(--chip);font:13px var(--sans);color:var(--dim)}
+  .ms b{font-weight:600;color:var(--ink)}
+  .ms::before{content:"";display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:var(--sel);margin:0 12px 1px 2px}
+  .leg{position:relative;padding:14px 14px 14px 16px;margin:0 -14px 0 -16px;border-radius:10px;cursor:pointer;scroll-margin-top:170px;border-left:3px solid transparent}
+  .leg:hover{background:var(--chip)}
+  .leg.focus{border-left-color:var(--leg-c)}
+  .leg.sel{background:var(--panel);box-shadow:0 0 0 1px var(--rule),0 6px 20px -12px var(--shadow);border-left-color:var(--sel)}
+  .leg-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .num{font:12px var(--mono);color:var(--faint);min-width:42px}
+  .route{font:600 14px var(--mono);letter-spacing:.01em}
+  .route .via{font-weight:400;color:var(--dim)}
+  .route .ar{color:var(--faint);font-weight:400;margin:0 3px}
+  .ac{margin-left:auto;font-size:12.5px;color:var(--dim)}
+  .ac.chg::before{content:"⇄ ";color:var(--sel)}
+  .places{font-size:13px;color:var(--dim);margin:3px 0 0 52px}
+  .cross{display:inline-block;font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--sel);border:1px solid currentColor;border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:1px}
+  .note{font:16px/1.55 var(--serif);margin:8px 0 0 52px;text-wrap:pretty}
+  .meta{font:12px var(--mono);color:var(--faint);margin:8px 0 0 52px;display:flex;gap:4px 0;flex-wrap:wrap;align-items:center}
+  .meta > span + span::before{content:"·";margin:0 8px;color:var(--faint)}
+  .hdg{display:inline-flex;align-items:center;gap:3px}
+  .hdg i{display:inline-block;font-style:normal;line-height:1}
+  .copy{position:absolute;top:12px;right:-30px;opacity:0;border:0;background:none;cursor:pointer;color:var(--faint);font-size:14px;padding:2px 4px;border-radius:5px}
+  .leg:hover .copy,.copy:focus-visible{opacity:1}
+  .copy:hover{color:var(--sel)}
+  .empty,.loading{color:var(--dim);padding:40px 0;font-style:italic}
+
+  /* ---------- map panel ---------- */
+  .mapbox{position:relative;flex:0 0 auto;height:clamp(280px,48vh,580px);border-radius:14px;overflow:hidden;background:var(--ocean);border:1px solid var(--rule)}
+  .mapbox:fullscreen{height:100vh;border-radius:0;border:0}
+  .mapbox svg{display:block;width:100%;height:100%;cursor:grab}
+  .mapbox svg:active{cursor:grabbing}
+  .land{fill:var(--land);stroke:var(--border);stroke-width:.5;vector-effect:non-scaling-stroke}
+  .land.v{fill:var(--land-v)}
+  .grat{fill:none;stroke:var(--grat);stroke-width:.7;vector-effect:non-scaling-stroke}
+  .sphere{fill:none;stroke:var(--border);vector-effect:non-scaling-stroke}
+  .legline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:opacity .2s}
+  .legline.dim{opacity:.12}
+  .legline.focus{stroke-width:3.5}
+  .legline.hl{stroke-width:4.5;opacity:1}
+  .legline.sel{stroke:var(--sel) !important;stroke-width:4;opacity:1}
+  .hit{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
+  .apt{fill:var(--panel);stroke:var(--dot);cursor:pointer;vector-effect:non-scaling-stroke;stroke-width:1.3}
+  .apt.dim{opacity:.2}
+  .apt.end{fill:var(--sel);stroke:var(--panel);stroke-width:2}
+  .apt.on{fill:var(--sel);stroke:var(--panel)}
+  .lbl{font-family:var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--land-v);stroke-linejoin:round;pointer-events:none}
+  .plane{fill:var(--sel);stroke:var(--panel);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+  .arrow{fill:var(--ink);stroke:var(--panel);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+  .arrow.s{fill:var(--sel)}
+
+  .mapctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+  .mapctl button{width:32px;height:32px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:15px;line-height:1}
+  .mapctl button:hover{border-color:var(--dim)}
+  .legend{position:absolute;top:12px;left:14px;font-size:11px;color:var(--dim);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:7px 10px;border-radius:8px;border:1px solid var(--rule)}
+  .legend .ramp{width:150px;height:6px;border-radius:3px;margin:5px 0 3px;background:linear-gradient(90deg,var(--r0),var(--r1))}
+  .legend .ends{display:flex;justify-content:space-between;font-family:var(--mono)}
+
+  .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:300px;box-shadow:0 8px 24px -12px var(--shadow);opacity:0;transition:opacity .12s;z-index:4}
+  .tip b{font-family:var(--mono)}
+  .tip .d{color:var(--dim)}
+  .tip .n{font-family:var(--serif);font-size:13.5px;margin-top:4px}
+
+  .card{position:relative;flex:1 1 auto;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 18px}
+  .card .x{position:absolute;top:8px;right:8px;border:0;background:none;cursor:pointer;color:var(--dim);font-size:18px;width:28px;height:28px;border-radius:6px}
+  .card .x:hover{background:var(--chip)}
+  .card .k{font:600 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .card h4{font:500 20px/1.2 var(--serif);margin:8px 28px 4px 0}
+  .card .sub{font-size:13px;color:var(--dim)}
+  .card .note{margin:10px 0 0;font-size:16px}
+  .card .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+  .card .facts b{display:block;font:500 15px var(--mono)}
+  .card .facts span{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .card .prog{height:4px;border-radius:2px;background:var(--chip);margin-top:12px;overflow:hidden}
+  .card .prog div{height:100%;background:linear-gradient(90deg,var(--r0),var(--r1))}
+  .card .progtxt{font:11.5px var(--mono);color:var(--faint);margin-top:5px}
+  .card .nav{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+  .card .nav button:disabled{opacity:.35;cursor:default}
+  .card ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+  .card li{padding:5px 0;border-top:1px solid var(--rule);cursor:pointer;display:flex;gap:8px}
+  .card li:hover{color:var(--sel)}
+  .card li .n{font-family:var(--mono);color:var(--faint);min-width:3em}
+  .card .links{margin-top:10px;font-size:12.5px;display:flex;gap:14px}
+  .card .links a{color:var(--sel);text-decoration:none}
+  .card .links a:hover{text-decoration:underline}
+  .card .hint{font-size:12px;color:var(--faint);margin-top:10px}
+
+  .replay{display:flex;align-items:center;gap:10px}
+  .play{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-size:13px}
+  .replay input[type=range]{flex:1;min-width:80px;accent-color:var(--sel)}
+  .readout{font:12.5px var(--mono);color:var(--dim);min-width:15ch;text-align:right;white-space:nowrap}
+  .tog{border:1px solid var(--rule);background:transparent;border-radius:7px;padding:3px 8px;font:12px var(--mono);cursor:pointer;color:var(--dim)}
+  .tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .cal{display:flex;gap:16px;align-items:flex-end}
+  .cal svg{display:block;flex:none}
+  .cal rect{cursor:pointer}
+  .cal rect.on{stroke:var(--sel);stroke-width:2}
+  .cal text{font:9.5px var(--sans);fill:var(--faint)}
+  .cal-txt{font-size:12px;color:var(--dim);line-height:1.5}
+  .cal-txt b{font:500 18px var(--mono);color:var(--ink);display:block}
+  .cal-key{display:flex;gap:3px;align-items:center;font-size:11px;color:var(--faint);margin-top:6px}
+  .cal-key span.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  /* ---------- below the fold ---------- */
+  .numbers{max-width:1500px;margin:0 auto;padding:30px 32px 30px;border-top:1px solid var(--rule)}
+  .numbers h2{font:400 28px/1.2 var(--serif);margin:10px 0 22px}
+  .cols{display:grid;grid-template-columns:3fr 2fr;gap:48px}
+  .sup{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
+  .sup > div{padding:14px 0;border-top:1px solid var(--rule)}
+  .sup > div[data-go]{cursor:pointer}
+  .sup > div[data-go]:hover .v{color:var(--sel)}
+  .sup .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+  .sup .v{font:500 22px/1.25 var(--mono);margin:4px 0 2px}
+  .sup .d{font-size:13px;color:var(--dim)}
+  .sec{font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:0 0 12px}
+  .bars{font-size:13px}
+  .bar{display:grid;grid-template-columns:150px 1fr 86px;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+  .bar small{display:block;color:var(--faint);font-size:11.5px}
+  .bar:hover .nm{color:var(--ink)}
+  .bar .track{height:12px}
+  .bar .fill{height:100%;background:var(--r0);border-radius:0 4px 4px 0;min-width:2px}
+  .bar:hover .fill{background:var(--sel)}
+  .bar .nm{font:12px var(--mono);color:var(--dim);text-align:right}
+  .countries{margin-top:28px}
+  .flags{display:flex;flex-wrap:wrap;gap:6px}
+  .flag{font-size:13px;border:1px solid var(--rule);border-radius:8px;padding:4px 9px;color:var(--dim);background:transparent;cursor:pointer}
+  .flag:hover{border-color:var(--dim);color:var(--ink)}
+  .flag b{font-family:var(--mono);font-weight:500;color:var(--ink);margin-left:4px}
+
+  .cum{position:relative;margin-top:40px}
+  .cum svg{display:block;width:100%;overflow:visible}
+  .cum .area{fill:var(--r0);opacity:.18}
+  .cum .line{fill:none;stroke:var(--r1);stroke-width:2}
+  .cum .dot{fill:var(--r1)}
+  .cum .ax text{font:11px var(--mono);fill:var(--faint)}
+  .cum .ax line,.cum .ax path{stroke:var(--rule)}
+  .cum .grid line{stroke:var(--rule);stroke-dasharray:2 3}
+  .cum .xh{stroke:var(--dim);stroke-width:1}
+  .cum .hd{fill:var(--sel);stroke:var(--panel);stroke-width:2}
+  .cum .ctip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-size:12.5px;box-shadow:0 8px 24px -12px var(--shadow);opacity:0;white-space:nowrap}
+  .cum .ctip b{font-family:var(--mono)}
+
+  .strip{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin-top:40px}
+  .run{border:1px solid var(--rule);border-radius:10px;padding:7px 11px;background:var(--panel);cursor:pointer;text-align:left}
+  .run:hover{border-color:var(--dim)}
+  .run b{display:block;font-size:13.5px;font-weight:500}
+  .run span{font:11.5px var(--mono);color:var(--faint)}
+  .strip .sep{color:var(--faint)}
+
+  footer{max-width:1500px;margin:0 auto;padding:22px 32px 60px;color:var(--dim);font-size:13px;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+  footer a{color:var(--sel);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .totop{position:fixed;left:20px;bottom:20px;z-index:8;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);cursor:pointer;box-shadow:0 6px 18px -8px var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+  .totop.show{opacity:1;pointer-events:auto}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .help{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:30}
+  .help[hidden]{display:none}
+  .help > div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px 26px;min-width:300px;box-shadow:0 20px 60px -20px var(--shadow)}
+  .help h3{font:500 20px var(--serif);margin:0 0 12px}
+  .help dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0;font-size:13.5px}
+  .help dt{font:12px var(--mono)}
+  .help dt kbd{border:1px solid var(--rule);border-radius:4px;padding:1px 6px;background:var(--chip)}
+  .help dd{margin:0;color:var(--dim)}
+
+  @media (max-width:980px){
+    .mast{padding:28px 18px 20px}
+    .theme{top:22px;right:18px}
+    .mast .eyebrow{padding-right:96px;line-height:1.4}
+    .globe .lbl span:nth-child(2){display:none}
+    .split{grid-template-columns:1fr;padding:0 18px}
+    .chart{position:relative;height:auto;order:-1;padding-top:8px}
+    .mapbox{height:clamp(240px,72vw,440px)}
+    .card{flex:none}
+    .replay{flex-wrap:wrap}
+    .readout{order:5;flex-basis:100%;text-align:left}
+    .journal{padding-right:0}
+    .cols{grid-template-columns:1fr}
+    .numbers,footer{padding-left:18px;padding-right:18px}
+    .stat + .stat{border-left:0;padding-left:0}
+    .bar{grid-template-columns:120px 1fr 76px}
+    .copy{right:4px}
   }
-  .wrap{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
-  h1{font:600 28px/1.2 ui-sans-serif,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
-  .sub{color:var(--dim);margin:0 0 28px;max-width:62ch}
-  .stats{display:flex;flex-wrap:wrap;gap:28px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:22px}
-  .stat b{display:block;font:600 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
-  .stat span{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-  input[type=search]{
-    flex:1 1 240px;min-width:0;padding:8px 11px;border:1px solid var(--rule);
-    border-radius:7px;background:transparent;color:inherit;font:inherit;
-  }
-  input[type=search]:focus{outline:2px solid var(--accent);outline-offset:-1px}
-  .links a{color:var(--accent);text-decoration:none;font-size:13px;margin-left:14px}
-  .links a:hover{text-decoration:underline}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th{
-    text-align:left;font:600 11px/1 ui-sans-serif,sans-serif;text-transform:uppercase;
-    letter-spacing:.07em;color:var(--dim);padding:0 10px 8px 0;border-bottom:1px solid var(--rule);
-  }
-  td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-  tr:hover td{background:var(--chip)}
-  .seq{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);white-space:nowrap}
-  .date{color:var(--dim);white-space:nowrap;font-size:13px}
-  .route{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:nowrap}
-  .route b{font-weight:600}
-  .route .via{color:var(--dim)}
-  .ac{font-size:13px;white-space:nowrap}
-  .min{font:13px/1.5 ui-monospace,Menlo,monospace;text-align:right;white-space:nowrap}
-  .min.none{color:var(--dim)}
-  .note{color:var(--dim);font-size:13px;min-width:260px}
-  footer{margin-top:34px;color:var(--dim);font-size:13px}
-  footer a{color:var(--accent)}
-  @media (max-width:720px){
-    .note,.ac{display:none}
-  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>flightbook</h1>
-  <p class="sub">A hop-by-hop flight log from Microsoft Flight Simulator 2024. One
-  continuous chain — every leg departs where the last one arrived — from Frenchville,
-  Maine to wherever it has got to.</p>
 
+<header class="mast">
+  <button class="btn theme" id="theme" title="Colour theme">Auto</button>
+  <div class="eyebrow">Microsoft Flight Simulator 2024 · one continuous chain</div>
+  <h1 id="title">flightbook</h1>
+  <p class="lede" id="lede">Every leg flown in real time, one after another, each departing from where the last one landed.</p>
+  <div class="globe" id="globe"></div>
   <div class="stats" id="stats"></div>
+</header>
 
-  <div class="tools">
-    <input type="search" id="q" placeholder="Filter by airport, aircraft, or note…" autocomplete="off">
-    <span class="links">
-      <a href="legs.json">legs.json</a>
-      <a href="legs.csv">legs.csv</a>
-      <a href="https://github.com/rossturk/flightbook">source</a>
-    </span>
+<main class="split">
+  <section class="journal" aria-label="Journal">
+    <div class="tools">
+      <div class="search">
+        <input type="search" id="q" placeholder="Search airports, places, aircraft, notes…" autocomplete="off" aria-label="Search the log">
+        <kbd>/</kbd>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <span class="count" id="count"></span>
+        <span class="seg" id="sort" role="group" aria-label="Order">
+          <button data-v="old" aria-pressed="true" title="Oldest first">oldest</button>
+          <button data-v="new" aria-pressed="false" title="Newest first">newest</button>
+        </span>
+        <span class="seg" id="unit" role="group" aria-label="Distance unit">
+          <button data-v="nm" aria-pressed="true">nm</button>
+          <button data-v="km" aria-pressed="false">km</button>
+          <button data-v="mi" aria-pressed="false">mi</button>
+        </span>
+      </div>
+      <div class="where" id="where"></div>
+    </div>
+    <div id="days"><p class="loading">Loading the log…</p></div>
+  </section>
+
+  <aside class="chart" aria-label="Map">
+    <div class="mapbox" id="mapbox">
+      <svg id="map" role="img" aria-label="Map of the route"></svg>
+      <div class="legend"><div>Route, by date flown</div><div class="ramp"></div><div class="ends" id="ends"></div></div>
+      <div class="mapctl">
+        <button id="zin" title="Zoom in (+)">+</button>
+        <button id="zout" title="Zoom out (−)">−</button>
+        <button id="zall" title="Whole route (0)">⤢</button>
+        <button id="fs" title="Full screen">⛶</button>
+        <button id="helpbtn" title="Keyboard shortcuts (?)">?</button>
+      </div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="replay">
+      <button class="play" id="play" title="Replay the journey (space)">▶</button>
+      <input type="range" id="scrub" min="0" value="0" step="0.001" aria-label="Replay position">
+      <button class="tog" id="speed" title="Replay speed">1×</button>
+      <button class="tog" id="follow" aria-pressed="false" title="Camera follows the aircraft (f)">follow</button>
+      <span class="readout" id="readout"></span>
+    </div>
+    <div class="cal">
+      <svg id="cal" aria-label="Calendar of flying days"></svg>
+      <div class="cal-txt" id="caltxt"></div>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </aside>
+</main>
+
+<section class="numbers">
+  <div class="eyebrow">By the numbers</div>
+  <h2>Longest, farthest, busiest</h2>
+  <div class="cols">
+    <div class="sup" id="sup"></div>
+    <div>
+      <div class="bars"><div class="sec">Distance by aircraft</div><div id="bars"></div></div>
+      <div class="countries"><div class="sec">Countries landed in · click to filter</div><div class="flags" id="flags"></div></div>
+    </div>
   </div>
+  <div class="cum" id="cumwrap">
+    <div class="sec">The miles, day by day</div>
+    <svg id="cum"></svg>
+    <div class="ctip" id="ctip"></div>
+  </div>
+  <div class="sec" style="margin-top:40px">Border by border</div>
+  <div class="strip" id="strip" style="margin-top:0"></div>
+</section>
 
-  <table>
-    <thead><tr>
-      <th>#</th><th>Date</th><th>Route</th><th>Aircraft</th><th style="text-align:right">Min</th><th>Note</th>
-    </tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+<footer>
+  <span id="foot"></span>
+  <a href="legs.json">legs.json</a>
+  <a href="legs.csv">legs.csv</a>
+  <a href="airports.json">airports.json</a>
+  <a href="https://github.com/rossturk/flightbook">source</a>
+</footer>
 
-  <footer id="foot"></footer>
+<button class="totop" id="totop" title="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<div class="help" id="help" hidden>
+  <div role="dialog" aria-label="Keyboard shortcuts">
+    <h3>Keyboard</h3>
+    <dl>
+      <dt><kbd>←</kbd> <kbd>→</kbd> or <kbd>k</kbd> <kbd>j</kbd></dt><dd>previous / next leg</dd>
+      <dt><kbd>space</kbd></dt><dd>play or pause the replay</dd>
+      <dt><kbd>f</kbd></dt><dd>camera follows the aircraft during replay</dd>
+      <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>zoom in, out, whole route</dd>
+      <dt><kbd>/</kbd></dt><dd>search</dd>
+      <dt><kbd>esc</kbd></dt><dd>clear selection or search</dd>
+      <dt><kbd>?</kbd></dt><dd>this panel</dd>
+    </dl>
+  </div>
 </div>
 
-<script>
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+<script type="module">
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
-fetch('legs.json')
-  .then(r => r.json())
-  .then(legs => {
-    const mins = legs.reduce((a, l) => a + (l.minutes || 0), 0);
-    const fields = new Set();
-    legs.forEach(l => { fields.add(l.from); fields.add(l.to); (l.via || []).forEach(v => fields.add(v)); });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NM = 3440.065;            // earth radius in nautical miles
+const EQUATOR_NM = 21600;       // once round the world
+const regionName = new Intl.DisplayNames(["en"], {type: "region"});
+const flag = cc => String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
+const parseDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const isoDay = d3.timeFormat("%Y-%m-%d");
+const fmtDay = d3.timeFormat("%A, %B %-d");
+const fmtShort = d3.timeFormat("%b %-d");
+const fmtNum = d3.format(",");
+const hm = m => m == null ? null : (m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} m` : `${m} m`);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// notes are typed fast; set them properly for reading
+const typeset = s => s.replace(/ - /g, " — ").replace(/(\w)'(\w)/g, "$1’$2").replace(/'/g, "’");
 
-    stats.innerHTML = [
-      ['Legs', legs.length],
-      ['Airfields', fields.size],
-      ['Logged hours', (mins / 60).toFixed(1)],
-      ['Types', new Set(legs.map(l => l.aircraft)).size],
-      ['Latest', legs[legs.length - 1].to]
-    ].map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join('');
+/* ---------- preferences: URL first, then what you used last ---------- */
+const params = new URLSearchParams(location.search);
+const UNITS = {nm: {f: 1, l: "nm", s: "kt"}, km: {f: 1.852, l: "km", s: "km/h"}, mi: {f: 1.15078, l: "mi", s: "mph"}};
+const state = {
+  sel: null, focus: null, hl: new Set(), calDay: null,
+  q: (params.get("q") || "").toLowerCase(), ac: new Set((params.get("ac") || "").split("|").filter(Boolean)),
+  cc: params.get("cc") || null, sort: params.get("sort") === "new" ? "new" : "old",
+  unit: UNITS[params.get("unit")] ? params.get("unit") : (UNITS[localStorage.getItem("fb-unit")] ? localStorage.getItem("fb-unit") : "nm"),
+  theme: localStorage.getItem("fb-theme") || "auto",
+  replay: 0, playing: false, speed: 1, follow: false,
+};
+const D = (nm, unit = true) => fmtNum(Math.round(nm * UNITS[state.unit].f)) + (unit ? " " + UNITS[state.unit].l : "");
+const SPD = kt => `${fmtNum(Math.round(kt * UNITS[state.unit].f))} ${UNITS[state.unit].s}`;
 
-    const render = filter => {
-      const f = filter.trim().toLowerCase();
-      const shown = f
-        ? legs.filter(l => [l.from, l.to, l.aircraft, l.note, ...(l.via || [])]
-            .join(' ').toLowerCase().includes(f))
-        : legs;
+function applyTheme() {
+  if (state.theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = state.theme;
+  $("theme").textContent = {auto: "◐ Auto", light: "☀ Light", dark: "☾ Dark"}[state.theme];
+}
+applyTheme();
 
-      rows.innerHTML = shown.map(l => {
-        const via = (l.via || []).length ? `<span class="via"> ▸ ${l.via.map(esc).join(' ▸ ')} ▸ </span>` : ' → ';
-        return `<tr>
-          <td class="seq">${l.seq}</td>
-          <td class="date">${esc(l.date)}</td>
-          <td class="route"><b>${esc(l.from)}</b>${via}<b>${esc(l.to)}</b></td>
-          <td class="ac">${esc(l.aircraft)}</td>
-          <td class="min${l.minutes ? '' : ' none'}">${l.minutes ?? '—'}</td>
-          <td class="note">${esc(l.note || '')}</td>
-        </tr>`;
-      }).join('');
+let legs, A, world;
+try {
+  [legs, A, world] = await Promise.all(["legs.json", "airports.json", "world.json"].map(u =>
+    fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); })));
+} catch (err) {
+  $("days").innerHTML = `<p class="empty">Couldn't load the log (${esc(err.message)}). If you opened this file directly, serve the folder instead — <code>just run</code>.</p>`;
+  throw err;
+}
+legs.sort((a, b) => a.seq - b.seq);
 
-      foot.textContent = shown.length === legs.length
-        ? `${legs.length} legs. Times come from the sim logbook; a dash means the sim never recorded that flight.`
-        : `${shown.length} of ${legs.length} legs.`;
-    };
+/* ---------- derive ---------- */
+const t0 = parseDate(legs[0].date);
+const dayN = s => Math.round((parseDate(s) - t0) / 864e5) + 1;
+const ll = id => [A[id].lon, A[id].lat];
+const place = id => A[id].municipality || A[id].name;
+const toRad = Math.PI / 180;
+const bearing = ([l1, p1], [l2, p2]) => {
+  const y = Math.sin((l2 - l1) * toRad) * Math.cos(p2 * toRad);
+  const x = Math.cos(p1 * toRad) * Math.sin(p2 * toRad) - Math.sin(p1 * toRad) * Math.cos(p2 * toRad) * Math.cos((l2 - l1) * toRad);
+  return (Math.atan2(y, x) / toRad + 360) % 360;
+};
+let cum = 0;
+legs.forEach((l, i) => {
+  l.i = i;
+  l.path = [l.from, ...l.via, l.to];
+  l.coords = l.path.map(ll);
+  l.nm = Math.round(d3.pairs(l.coords).reduce((s, [a, b]) => s + d3.geoDistance(a, b) * NM, 0));
+  l.prev = cum; cum += l.nm; l.cum = cum;
+  l.day = dayN(l.date);
+  l.kt = l.minutes ? Math.round(l.nm / (l.minutes / 60)) : null;
+  l.cross = A[l.to].country !== A[l.from].country;
+  l.brg = Math.round(bearing(l.coords[0], l.coords[l.coords.length - 1]));
+  l.change = i > 0 && legs[i - 1].aircraft !== l.aircraft ? legs[i - 1].aircraft : null;
+  l.countries = new Set(l.path.map(id => A[id].country));
+  l.noteT = typeset(l.note || "");
+  l.hay = [l.path.join(" "), l.path.map(id => `${A[id].name} ${A[id].municipality} ${regionName.of(A[id].country)}`).join(" "),
+           l.aircraft, l.note, l.date, fmtDay(parseDate(l.date))].join(" ").toLowerCase();
+});
+const N = legs.length;
+const first = legs[0], last = legs[N - 1];
+const totalNm = cum;
+const loggedMin = d3.sum(legs, l => l.minutes || 0);
+const dates = [...new Set(legs.map(l => l.date))];
+const spanDays = last.day;
+const fieldIds = [...new Set(legs.flatMap(l => l.path))];
+const countries = d3.rollups(fieldIds, v => v.length, id => A[id].country);
+const visitedCC = new Set(countries.map(([cc]) => cc));
+const aircraft = d3.rollups(legs, v => ({legs: v.length, nm: d3.sum(v, l => l.nm), min: d3.sum(v, l => l.minutes || 0)}), l => l.aircraft)
+  .sort((a, b) => b[1].nm - a[1].nm);
+const byAirport = d3.group(legs.flatMap(l => l.path.map((id, k) => ({id, l, role: k === 0 ? "dep" : k === l.path.length - 1 ? "arr" : "via"}))), d => d.id);
+const byDay = d3.groups(legs, l => l.date);
+const perDay = new Map(byDay);
+const calDays = d3.timeDays(t0, d3.timeDay.offset(parseDate(last.date), 1));
+const compass = b => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(b / 45) % 8];
 
-    render('');
-    q.addEventListener('input', () => render(q.value));
+let ramp;
+const rampAt = i => ramp(N > 1 ? i / (N - 1) : 0);
+function readRamp() {
+  const css = getComputedStyle(document.documentElement);
+  ramp = d3.interpolateLab(css.getPropertyValue("--r0").trim(), css.getPropertyValue("--r1").trim());
+}
+readRamp();
+
+let streak = 0, best = 0, bestEnd = null;
+calDays.forEach(d => { const s = isoDay(d); if (perDay.has(s)) { streak++; if (streak > best) { best = streak; bestEnd = s; } } else streak = 0; });
+
+/* ---------- masthead ---------- */
+// the chain starts in Frenchville, Maine forever; airports.json has no state field, so name it here
+const shortName = id => A[id].name.replace(/\s+(International|Regional|Municipal|County)?\s*(Airport|Airfield|Air Base|Aerodrome)$/, "");
+$("title").innerHTML = `Frenchville, Maine <span class="arrow">→</span> ${esc(shortName(last.to))}, ${esc(regionName.of(A[last.to].country))}`;
+$("lede").textContent = `${N} legs flown in Microsoft Flight Simulator 2024, in real time and in order — each one departing from the field the last one landed on. From ${A[first.from].name} on ${fmtShort(t0)} to ${A[last.to].name} on ${fmtShort(parseDate(last.date))}, the long way round.`;
+function renderHeader() {
+  const pct = totalNm / EQUATOR_NM;
+  $("globe").innerHTML = `<div class="track"><div class="fill" style="width:${Math.min(100, pct * 100)}%"></div></div>
+    <div class="lbl"><span>${D(totalNm)} flown</span><span>${Math.round(pct * 100)}% of once round the equator</span><span>${D(EQUATOR_NM)}</span></div>`;
+  const stat = (v, k, s = "") => `<div class="stat"><b>${v}</b><span>${k}</span>${s ? `<small>${s}</small>` : ""}</div>`;
+  $("stats").innerHTML = [
+    stat(N, "Legs", `${legs.filter(l => l.via.length).length} with stops en route`),
+    stat(D(totalNm, false), {nm: "Nautical miles", km: "Kilometres", mi: "Statute miles"}[state.unit], `${D(Math.round(totalNm / N))} a leg on average`),
+    stat((loggedMin / 60).toFixed(1), "Hours in the seat"),
+    stat(dates.length, "Days flying", `across ${spanDays} days · best run ${best} straight`),
+    stat(fieldIds.length, "Airfields"),
+    stat(countries.length, "Countries"),
+    stat(aircraft.length, "Aircraft"),
+  ].join("");
+}
+$("ends").innerHTML = `<span>${fmtShort(t0)}</span><span>${fmtShort(parseDate(last.date))}</span>`;
+$("foot").textContent = `${N} legs · ${fmtShort(t0)} – ${fmtShort(parseDate(last.date))} ${last.date.slice(0, 4)}. Distances are great-circle through every stop.`;
+
+/* ---------- map ---------- */
+const svg = d3.select("#map");
+const box = $("mapbox");
+const projection = d3.geoNaturalEarth1().rotate([-20, 0]);
+const geo = d3.geoPath(projection);
+const gRoot = svg.append("g");
+const gBase = gRoot.append("g");
+const gLegs = gRoot.append("g");
+const gHit = gRoot.append("g");
+const gApt = gRoot.append("g");
+const gLbl = gRoot.append("g");
+const arrow = gRoot.append("path").attr("class", "arrow").attr("d", "M-6,-4.5 L6,0 L-6,4.5 L-3.5,0 Z").style("display", "none");
+const plane = gRoot.append("circle").attr("class", "plane").attr("r", 0);
+
+gBase.append("path").datum({type: "Sphere"}).attr("class", "sphere");
+gBase.append("path").datum(d3.geoGraticule10()).attr("class", "grat");
+gBase.append("g").selectAll("path").data(world.features).join("path")
+  .attr("class", f => "land" + (visitedCC.has(f.properties.cc) ? " v" : ""));
+
+const legSel = gLegs.selectAll("path").data(legs).join("path").attr("class", "legline");
+const hitSel = gHit.selectAll("path").data(legs).join("path").attr("class", "hit")
+  .on("mousemove", (e, l) => { showTip(e, legTip(l)); setHL([l.i]); })
+  .on("mouseleave", () => { hideTip(); setHL([]); })
+  .on("click", (e, l) => { e.stopPropagation(); select(l.i, {zoom: false, scroll: true}); });
+const firstSeen = new Map();
+legs.forEach(l => l.path.forEach((id, j) => { if (!firstSeen.has(id)) firstSeen.set(id, j === 0 ? l.i - 1 : l.i); }));
+const aptData = fieldIds.map(id => ({id, ...A[id], first: firstSeen.get(id)}));
+const aptSel = gApt.selectAll("circle").data(aptData).join("circle")
+  .attr("class", d => "apt" + (d.id === first.from || d.id === last.to ? " end" : ""))
+  .on("mousemove", (e, d) => {
+    const n = new Set((byAirport.get(d.id) || []).map(v => v.l.i));
+    showTip(e, `<b>${esc(d.id)}</b> ${flag(d.country)}<br>${esc(d.name)}<div class="d">${esc(d.municipality)}, ${esc(regionName.of(d.country))} · ${n.size} leg${n.size > 1 ? "s" : ""}</div>`);
+    setHL([...n]);
   })
-  .catch(e => { rows.innerHTML = `<tr><td colspan="6">Could not load legs.json — ${esc(e.message)}</td></tr>`; });
+  .on("mouseleave", () => { hideTip(); setHL([]); })
+  .on("click", (e, d) => { e.stopPropagation(); showAirport(d.id); });
+const lblSel = gLbl.selectAll("text").data(aptData).join("text").attr("class", "lbl").text(d => d.id);
+
+let W = 0, H = 0, k = 1;
+function layout() {
+  W = box.clientWidth; H = box.clientHeight;
+  svg.attr("viewBox", [0, 0, W, H]);
+  projection.fitExtent([[24, 64], [W - 24, H - 20]], {type: "MultiPoint", coordinates: fieldIds.map(ll)});
+  gBase.selectAll("path").attr("d", geo);
+  legSel.attr("d", l => geo({type: "LineString", coordinates: l.coords}))
+    .each(function (l) { l.len = this.getTotalLength(); });
+  hitSel.attr("d", l => geo({type: "LineString", coordinates: l.coords}));
+  aptData.forEach(d => d.xy = projection([d.lon, d.lat]));
+  aptSel.attr("cx", d => d.xy[0]).attr("cy", d => d.xy[1]);
+  lblSel.attr("x", d => d.xy[0]).attr("y", d => d.xy[1]);
+  rescale();
+  drawReplay();
+}
+
+const zoom = d3.zoom().scaleExtent([1, 60]).on("zoom", e => {
+  gRoot.attr("transform", e.transform);
+  k = e.transform.k;
+  rescale();
+});
+svg.call(zoom).on("click", () => closeCard());
+
+const replayActive = () => state.replay < N && (state.playing || state.replay > 0);
+function rescale() {
+  const ends = new Set([first.from, last.to]);
+  const sel = state.sel != null ? new Set(legs[state.sel].path) : new Set();
+  aptSel.attr("r", d => (ends.has(d.id) ? 5.5 : sel.has(d.id) ? 4.5 : 3) / Math.min(k, 1 + (k - 1) * 0.85));
+  plane.attr("r", 6 / k);
+  placeLabels(ends, sel);
+  placeArrow();
+}
+
+// labels: show the important ones always, the rest once zoomed in, and never on top of each other
+function placeLabels(ends, sel) {
+  const t = d3.zoomTransform(svg.node());
+  const hlApts = new Set([...state.hl].flatMap(i => legs[i].path));
+  const rank = d => ends.has(d.id) ? 0 : sel.has(d.id) ? 1 : hlApts.has(d.id) ? 2 : 3;
+  const active = replayActive(), whole = Math.floor(state.replay);
+  const cand = aptData.filter(d => !(active && d.first > whole) && (k >= 3 || rank(d) < 3))
+    .sort((a, b) => rank(a) - rank(b) || a.first - b.first);
+  const placed = [], shown = new Set();
+  for (const d of cand) {
+    if (!d.xy) continue;
+    const [x, y] = t.apply(d.xy);
+    if (x < -40 || y < -20 || x > W + 40 || y > H + 20) continue;
+    const b = [x + 6, y - 9, x + 8 + d.id.length * 6.8, y + 4];
+    if (placed.some(p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1])) continue;
+    placed.push(b); shown.add(d.id);
+  }
+  lblSel.style("display", d => shown.has(d.id) ? null : "none")
+    .attr("dx", 7 / k).attr("dy", 3.5 / k)
+    .style("font-size", `${11 / k}px`)
+    .style("stroke-width", `${3 / k}px`);
+}
+
+// a direction arrow at the middle of whichever leg you're looking at
+function placeArrow() {
+  const i = state.sel ?? (state.hl.size === 1 ? [...state.hl][0] : state.focus);
+  if (i == null || replayActive() || !legs[i].len) { arrow.style("display", "none"); return; }
+  const node = legSel.filter(d => d.i === i).node(), L = legs[i].len;
+  const p = node.getPointAtLength(L / 2), q = node.getPointAtLength(Math.min(L, L / 2 + 0.5));
+  const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+  arrow.style("display", null).classed("s", state.sel === i).raise()
+    .attr("transform", `translate(${p.x},${p.y}) rotate(${a}) scale(${1 / k})`);
+}
+
+function zoomTo(coords, maxK = 9) {
+  const xy = coords.map(c => projection(c));
+  const [x0, x1] = d3.extent(xy, p => p[0]), [y0, y1] = d3.extent(xy, p => p[1]);
+  const s = Math.max(1, Math.min(maxK, (W > 700 ? 0.55 : 0.7) * W / Math.max(x1 - x0, 1), 0.5 * H / Math.max(y1 - y0, 1)));
+  const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(s).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  svg.transition().duration(reduceMotion ? 0 : 750).call(zoom.transform, t);
+}
+const zoomBy = f => svg.transition().duration(300).call(zoom.scaleBy, f);
+const zoomAll = () => svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+$("zin").onclick = () => zoomBy(1.8);
+$("zout").onclick = () => zoomBy(1 / 1.8);
+$("zall").onclick = zoomAll;
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen?.();
+
+function setHL(ids) {
+  state.hl = new Set(ids);
+  legSel.classed("hl", l => state.hl.has(l.i));
+  if (state.hl.size) legSel.filter(l => state.hl.has(l.i)).raise();
+  if (state.sel != null) legSel.filter(l => l.i === state.sel).raise();
+  rescale();
+}
+
+/* tooltip */
+const tip = $("tip");
+function legTip(l) {
+  const n = l.noteT.length > 150 ? l.noteT.slice(0, 147).replace(/\s+\S*$/, "") + "…" : l.noteT;
+  return `<b>${esc(l.path.join(" → "))}</b><div class="d">Leg ${l.i + 1} · Day ${l.day} · ${fmtShort(parseDate(l.date))} · ${esc(l.aircraft)}</div><div>${esc(place(l.from))} to ${esc(place(l.to))} · ${D(l.nm)}</div>${n ? `<div class="n">${esc(n)}</div>` : ""}`;
+}
+function showTip(e, html) {
+  tip.innerHTML = html;
+  const r = box.getBoundingClientRect();
+  let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  if (x + tw > r.width - 8) x = e.clientX - r.left - tw - 14;
+  if (y + th > r.height - 8) y = e.clientY - r.top - th - 14;
+  tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px"; tip.style.opacity = 1;
+}
+function hideTip() { tip.style.opacity = 0; }
+
+/* ---------- filters ---------- */
+const matches = l => (!state.q || l.hay.includes(state.q)) && (!state.ac.size || state.ac.has(l.aircraft)) && (!state.cc || l.countries.has(state.cc));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hlText = s => {
+  const e = esc(s);
+  if (!state.q) return e;
+  return e.replace(new RegExp(reEsc(esc(state.q)), "gi"), m => `<mark>${m}</mark>`);
+};
+function syncURL() {
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.ac.size) p.set("ac", [...state.ac].join("|"));
+  if (state.cc) p.set("cc", state.cc);
+  if (state.sort === "new") p.set("sort", "new");
+  if (state.unit !== "nm") p.set("unit", state.unit);
+  const qs = p.toString();
+  history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+}
+
+/* ---------- journal ---------- */
+let cards = [], daySecs = [];
+function milestones(l) {
+  const out = [], f = UNITS[state.unit].f, step = 5000;
+  const a = Math.floor(l.prev * f / step), b = Math.floor(l.cum * f / step);
+  for (let m = a + 1; m <= b; m++) out.push(`<b>${fmtNum(m * step)} ${UNITS[state.unit].l}</b> flown, somewhere between ${esc(place(l.from))} and ${esc(place(l.to))}`);
+  if (l.prev < EQUATOR_NM / 2 && l.cum >= EQUATOR_NM / 2) out.push(`<b>Halfway</b> round the world — ${D(EQUATOR_NM / 2)}`);
+  if ((l.i + 1) % 50 === 0) out.push(`<b>Leg ${l.i + 1}</b>`);
+  if (l.cross && !legs.slice(0, l.i).some(p => p.countries.has(A[l.to].country))) out.push(`First landing in <b>${esc(regionName.of(A[l.to].country))}</b> ${flag(A[l.to].country)}`);
+  return out.map(t => `<div class="ms">${t}</div>`).join("");
+}
+function legCard(l) {
+  const route = l.via.length
+    ? `${esc(l.from)}<span class="ar">→</span><span class="via">${l.via.map(esc).join(" · ")}</span><span class="ar">→</span>${esc(l.to)}`
+    : `${esc(l.from)}<span class="ar">→</span>${esc(l.to)}`;
+  const cf = A[l.from].country, ct = A[l.to].country;
+  const places = `${esc(place(l.from))} ${flag(cf)} to ${esc(place(l.to))} ${flag(ct)}${l.cross ? `<span class="cross">into ${esc(regionName.of(ct))}</span>` : ""}`;
+  const time = l.minutes != null ? `<span>${hm(l.minutes)}</span><span>${SPD(l.kt)}</span>` : "";
+  return `<article class="leg" id="${l.id}" data-i="${l.i}" tabindex="0" style="--leg-c:${rampAt(l.i)}">
+    <button class="copy" data-copy="${l.id}" title="Copy link to this leg" aria-label="Copy link to leg ${l.i + 1}">🔗</button>
+    <div class="leg-top"><span class="num">#${l.i + 1}</span><span class="route">${route}</span><span class="ac${l.change ? " chg" : ""}"${l.change ? ` title="Switched from the ${esc(l.change)}"` : ""}>${esc(l.aircraft)}</span></div>
+    <div class="places">${places}</div>
+    ${l.noteT ? `<p class="note">${hlText(l.noteT)}</p>` : ""}
+    <div class="meta"><span>${D(l.nm)}</span>${time}<span class="hdg" title="Initial course ${l.brg}°"><i style="transform:rotate(${l.brg}deg)">↑</i>${String(l.brg).padStart(3, "0")}° ${compass(l.brg)}</span><span>${D(l.cum)} total</span></div>
+  </article>`;
+}
+function renderJournal() {
+  const newest = state.sort === "new";
+  const days = newest ? [...byDay].reverse() : byDay;
+  let html = "", prev = null;
+  for (const [date, ls] of days) {
+    if (prev) {
+      const gap = Math.abs(dayN(date) - dayN(prev)) - 1;
+      if (gap > 0) html += `<div class="rest" data-gap>${gap} day${gap > 1 ? "s" : ""} on the ground</div>`;
+    }
+    prev = date;
+    const dm = d3.sum(ls, l => l.minutes || 0);
+    const items = (newest ? [...ls].reverse() : ls).map(l => newest ? milestones(l) + legCard(l) : legCard(l) + milestones(l)).join("");
+    html += `<section class="day" data-date="${date}" id="d-${date}">
+      <h3 data-day="${date}" title="Show this day on the map"><span>Day ${ls[0].day} · ${fmtDay(parseDate(date))}</span><em>${ls.length} leg${ls.length > 1 ? "s" : ""} · ${D(d3.sum(ls, l => l.nm))}${dm ? " · " + hm(dm) : ""}</em></h3>
+      ${items}
+    </section>`;
+  }
+  $("days").innerHTML = html;
+  cards = [...document.querySelectorAll(".leg")].sort((a, b) => a.dataset.i - b.dataset.i);
+  daySecs = [...document.querySelectorAll(".day")];
+  io.disconnect();
+  cards.forEach(c => io.observe(c));
+  cards.forEach(c => c.classList.toggle("sel", +c.dataset.i === state.sel));
+  applyFilter();
+}
+$("days").addEventListener("click", e => {
+  const cp = e.target.closest("[data-copy]");
+  if (cp) { e.stopPropagation(); return copyLink(cp.dataset.copy); }
+  const h = e.target.closest("h3[data-day]");
+  if (h) return showDay(h.dataset.day);
+  const c = e.target.closest(".leg");
+  if (c) select(+c.dataset.i, {zoom: true});
+});
+$("days").addEventListener("keydown", e => {
+  const c = e.target.closest?.(".leg");
+  if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); select(+c.dataset.i, {zoom: true}); }
+});
+let hoverI = null;
+$("days").addEventListener("mousemove", e => {
+  const c = e.target.closest(".leg"), i = c ? +c.dataset.i : null;
+  if (i !== hoverI) { hoverI = i; setHL(i == null ? [] : [i]); }
+});
+$("days").addEventListener("mouseleave", () => { hoverI = null; setHL([]); });
+
+function showDay(date) {
+  const ls = perDay.get(date); if (!ls) return;
+  closeCard();
+  setHL(ls.map(l => l.i));
+  zoomTo(ls.flatMap(l => l.coords));
+  state.calDay = date; drawCal();
+}
+
+/* chips, sort, unit, search */
+$("chips").innerHTML = aircraft.map(([a, v]) => `<button class="chip" aria-pressed="${state.ac.has(a)}" data-ac="${esc(a)}">${esc(a)}<i>${v.legs}</i></button>`).join("");
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) toggleAircraft(b.dataset.ac); });
+function toggleAircraft(a, only = false) {
+  if (only) state.ac = new Set([a]);
+  else state.ac.has(a) ? state.ac.delete(a) : state.ac.add(a);
+  applyFilter();
+}
+function setSeg(id, v) { document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); }
+$("sort").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.v === state.sort) return;
+  state.sort = b.dataset.v; setSeg("sort", state.sort); renderJournal(); syncURL();
+  document.querySelector(".split").scrollIntoView({block: "start"});
+});
+$("unit").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.v === state.unit) return;
+  state.unit = b.dataset.v; localStorage.setItem("fb-unit", state.unit); setSeg("unit", state.unit);
+  renderHeader(); renderJournal(); renderNumbers(); renderCum(); renderCurrentCard(); drawReplay(); syncURL();
+});
+const q = $("q");
+q.value = state.q;
+q.addEventListener("input", () => { state.q = q.value.trim().toLowerCase(); applyFilter(); });
+q.addEventListener("keydown", e => { if (e.key === "Escape") { q.value = ""; state.q = ""; applyFilter(); q.blur(); } });
+
+function applyFilter() {
+  const on = legs.map(matches);
+  cards.forEach(c => {
+    const i = +c.dataset.i;
+    c.hidden = !on[i];
+    const n = c.querySelector(".note"); if (n) n.innerHTML = hlText(legs[i].noteT);
+  });
+  daySecs.forEach(s => s.hidden = ![...s.querySelectorAll(".leg")].some(c => !c.hidden));
+  const filtered = on.some(x => !x);
+  document.querySelectorAll(".rest, .ms").forEach(r => r.hidden = filtered);
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", state.ac.has(b.dataset.ac)));
+  const n = on.filter(Boolean).length;
+  const what = [state.cc && `${flag(state.cc)} ${esc(regionName.of(state.cc))}`, state.ac.size && [...state.ac].map(esc).join(", "), state.q && `“${esc(state.q)}”`].filter(Boolean).join(" · ");
+  $("count").innerHTML = filtered
+    ? `${n} of ${N} legs · ${D(d3.sum(legs.filter((l, i) => on[i]), l => l.nm))}${what ? " · " + what : ""}<a id="clear">clear</a>`
+    : `${N} legs · <a id="latest">jump to latest ↓</a>`;
+  $("none")?.remove();
+  if (!n) $("days").insertAdjacentHTML("beforeend", `<p class="empty" id="none">Nothing matches.</p>`);
+  const usedApt = new Set(legs.filter((l, i) => on[i]).flatMap(l => l.path));
+  legSel.classed("dim", l => filtered && !on[l.i]);
+  hitSel.style("display", l => on[l.i] ? null : "none");
+  aptSel.classed("dim", d => filtered && !usedApt.has(d.id));
+  drawCal();
+  syncURL();
+}
+$("count").addEventListener("click", e => {
+  if (e.target.id === "clear") { state.q = ""; q.value = ""; state.ac.clear(); state.cc = null; applyFilter(); }
+  if (e.target.id === "latest") select(N - 1, {zoom: true, scroll: true});
+});
+
+/* scroll-sync: the leg nearest the top of the journal lights up on the map */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => en.target._vis = en.isIntersecting);
+  const vis = cards.filter(c => !c.hidden && c._vis);
+  const top = state.sort === "new" ? vis[vis.length - 1] : vis[0];
+  setFocus(top ? +top.dataset.i : null);
+}, {rootMargin: "-170px 0px -55% 0px"});
+function setFocus(i) {
+  if (state.focus === i) return;
+  state.focus = i;
+  cards.forEach(c => c.classList.toggle("focus", +c.dataset.i === i));
+  legSel.classed("focus", l => l.i === i);
+  if (i != null) {
+    legSel.filter(l => l.i === i).raise();
+    const l = legs[i];
+    $("where").textContent = `Day ${l.day} of ${spanDays} · ${fmtDay(parseDate(l.date))} · ${place(l.to)} ${flag(A[l.to].country)}`;
+  } else $("where").textContent = "";
+  placeArrow();
+}
+
+/* ---------- selection & detail card ---------- */
+const card = $("card");
+let cardMode = {kind: "default"};
+function legDetail(l) {
+  const i = l.i, cf = A[l.from], ct = A[l.to], pct = l.cum / totalNm * 100;
+  return `<button class="x" title="Close (esc)">×</button>
+    <div class="k">Leg ${i + 1} of ${N} · Day ${l.day} · ${fmtDay(parseDate(l.date))}</div>
+    <h4>${esc(place(l.from))} ${flag(cf.country)} → ${esc(place(l.to))} ${flag(ct.country)}</h4>
+    <div class="sub"><b>${esc(l.aircraft)}</b>${l.change ? ` (switched from the ${esc(l.change)})` : ""} · ${esc(cf.name)} (${esc(l.from)}) to ${esc(ct.name)} (${esc(l.to)})${l.via.length ? `, via ${l.via.map(v => `${esc(A[v].name)} (${esc(v)})`).join(", ")}` : ""}</div>
+    ${l.noteT ? `<p class="note">${esc(l.noteT)}</p>` : ""}
+    <div class="facts">
+      <div><b>${D(l.nm)}</b><span>${String(l.brg).padStart(3, "0")}° ${compass(l.brg)}</span></div>
+      ${l.minutes != null ? `<div><b>${hm(l.minutes)}</b><span>block time</span></div><div><b>${SPD(l.kt)}</b><span>block speed</span></div>` : `<div><b>${l.via.length || "—"}</b><span>stops en route</span></div><div><b>${new Set(legs.filter(x => x.date === l.date).map(x => x.i)).size}</b><span>legs that day</span></div>`}
+    </div>
+    <div class="prog"><div style="width:${pct}%"></div></div>
+    <div class="progtxt">${D(l.cum)} of ${D(totalNm)} · ${pct.toFixed(1)}% of the journey so far</div>
+    <div class="nav">
+      <button class="btn" data-go="${i - 1}" ${i === 0 ? "disabled" : ""}>← ${i > 0 ? esc(legs[i - 1].from) : ""}</button>
+      <button class="btn" data-copy="${l.id}">Copy link</button>
+      <button class="btn" data-go="${i + 1}" ${i === N - 1 ? "disabled" : ""}>${i < N - 1 ? esc(legs[i + 1].to) : ""} →</button>
+    </div>`;
+}
+function defaultCard() {
+  const l = last;
+  return `<div class="k">Latest · Day ${l.day} · ${fmtDay(parseDate(l.date))}</div>
+    <h4>${esc(place(l.from))} ${flag(A[l.from].country)} → ${esc(place(l.to))} ${flag(A[l.to].country)}</h4>
+    <div class="sub">${esc(l.aircraft)} · ${D(l.nm)}${l.minutes != null ? " · " + hm(l.minutes) : ""}</div>
+    ${l.noteT ? `<p class="note">${esc(l.noteT)}</p>` : ""}
+    <div class="hint">Click a leg or a field on the map, a leg in the journal, or a day on the calendar. Press <b>?</b> for keyboard shortcuts.</div>`;
+}
+function renderCurrentCard() {
+  if (cardMode.kind === "leg") card.innerHTML = legDetail(legs[cardMode.i]);
+  else if (cardMode.kind === "apt") showAirport(cardMode.id, false);
+  else card.innerHTML = defaultCard();
+}
+function select(i, {zoom: z = true, scroll = false} = {}) {
+  stopReplay(true);
+  state.sel = i;
+  const l = legs[i];
+  cards.forEach(c => c.classList.toggle("sel", +c.dataset.i === i));
+  legSel.classed("sel", d => d.i === i);
+  legSel.filter(d => d.i === i).raise();
+  aptSel.classed("on", d => l.path.includes(d.id));
+  cardMode = {kind: "leg", i};
+  card.innerHTML = legDetail(l);
+  card.scrollTop = 0;
+  state.calDay = l.date; drawCal();
+  rescale();
+  if (z) zoomTo(l.coords);
+  const el = cards[i];
+  if (el && !el.hidden && (scroll || z)) {
+    const r = el.getBoundingClientRect();
+    if (scroll || r.top < 170 || r.bottom > innerHeight) el.scrollIntoView({block: "center"});
+  }
+  history.replaceState(null, "", location.pathname + location.search + "#" + l.id);
+}
+card.addEventListener("click", e => {
+  e.stopPropagation();
+  if (e.target.closest(".x")) return closeCard();
+  const cp = e.target.closest("[data-copy]"); if (cp) return copyLink(cp.dataset.copy);
+  const go = e.target.closest("[data-go]"); if (go) return select(+go.dataset.go, {zoom: true, scroll: true});
+  const li = e.target.closest("li[data-i]"); if (li) return select(+li.dataset.i, {zoom: true, scroll: true});
+});
+function closeCard() {
+  cardMode = {kind: "default"};
+  card.innerHTML = defaultCard();
+  state.sel = null; state.calDay = null;
+  cards.forEach(c => c.classList.remove("sel"));
+  legSel.classed("sel", false);
+  aptSel.classed("on", false);
+  drawCal();
+  rescale();
+  history.replaceState(null, "", location.pathname + location.search);
+}
+function showAirport(id, fresh = true) {
+  if (fresh) stopReplay(true);
+  const a = A[id], visits = byAirport.get(id) || [];
+  state.sel = null;
+  cards.forEach(c => c.classList.remove("sel"));
+  legSel.classed("sel", d => visits.some(v => v.l.i === d.i));
+  aptSel.classed("on", d => d.id === id);
+  rescale();
+  const role = {dep: "departed", arr: "arrived", via: "stopped en route"};
+  const fl = visits[0].l;
+  const oa = a.source?.startsWith("ourairports:") ? a.source.slice(12) : a.ident;
+  cardMode = {kind: "apt", id};
+  card.innerHTML = `<button class="x" title="Close (esc)">×</button>
+    <div class="k">${esc(id)} · ${esc(a.type.replace(/_/g, " "))}</div>
+    <h4>${esc(a.name)}</h4>
+    <div class="sub">${esc(a.municipality)}, ${esc(regionName.of(a.country))} ${flag(a.country)} · ${Math.abs(a.lat).toFixed(2)}° ${a.lat >= 0 ? "N" : "S"}, ${Math.abs(a.lon).toFixed(2)}° ${a.lon >= 0 ? "E" : "W"}</div>
+    <div class="sub" style="margin-top:6px">First reached on day ${fl.day}, ${fmtDay(parseDate(fl.date))} — ${D(fl.prev + (visits[0].role === "dep" ? 0 : fl.nm))} into the journey.</div>
+    <div class="links"><a href="https://ourairports.com/airports/${encodeURIComponent(oa)}/" target="_blank" rel="noopener">OurAirports ↗</a>${/^[A-Z]{4}$/.test(id) ? `<a href="https://skyvector.com/airport/${encodeURIComponent(id)}" target="_blank" rel="noopener">SkyVector ↗</a>` : ""}</div>
+    <ul>${visits.map(v => `<li data-i="${v.l.i}"><span class="n">#${v.l.i + 1}</span><span>${role[v.role]} · ${fmtShort(parseDate(v.l.date))} · ${esc(v.l.path.join(" → "))}</span></li>`).join("")}</ul>`;
+}
+
+function copyLink(id) {
+  const url = location.origin + location.pathname + "#" + id;
+  (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(() => toast("Link copied"), () => toast(url));
+}
+let toastT;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1600); }
+
+/* ---------- keyboard ---------- */
+addEventListener("keydown", e => {
+  if (e.target.matches("input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const help = $("help");
+  if (e.key === "?") { help.hidden = !help.hidden; return; }
+  if (e.key === "Escape") { if (!help.hidden) return help.hidden = true; return closeCard(); }
+  if (e.key === "/") { e.preventDefault(); q.focus(); q.select(); return; }
+  const cur = state.sel ?? state.focus ?? -1;
+  if (e.key === "ArrowRight" || e.key === "j") { e.preventDefault(); select(Math.min(N - 1, cur + 1), {zoom: true, scroll: true}); }
+  if (e.key === "ArrowLeft" || e.key === "k") { e.preventDefault(); select(Math.max(0, cur - 1), {zoom: true, scroll: true}); }
+  if (e.key === " " && !e.target.matches("button, .leg")) { e.preventDefault(); togglePlay(); }
+  if (e.key === "+" || e.key === "=") zoomBy(1.8);
+  if (e.key === "-" || e.key === "_") zoomBy(1 / 1.8);
+  if (e.key === "0") zoomAll();
+  if (e.key === "f") toggleFollow();
+});
+$("help").addEventListener("click", e => { if (e.target === $("help")) $("help").hidden = true; });
+$("helpbtn").onclick = () => $("help").hidden = false;
+$("theme").onclick = () => {
+  state.theme = {auto: "light", light: "dark", dark: "auto"}[state.theme];
+  localStorage.setItem("fb-theme", state.theme);
+  applyTheme(); refreshColors();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => refreshColors());
+function refreshColors() {
+  readRamp();
+  legSel.attr("stroke", l => rampAt(l.i));
+  cards.forEach(c => c.style.setProperty("--leg-c", rampAt(+c.dataset.i)));
+  drawCal(); renderCum();
+}
+const totop = $("totop");
+addEventListener("scroll", () => totop.classList.toggle("show", scrollY > 900), {passive: true});
+totop.onclick = () => scrollTo({top: 0});
+
+/* ---------- replay ---------- */
+const scrub = $("scrub");
+scrub.max = N;
+let lastWhole = -1;
+function drawReplay() {
+  const t = state.replay, active = replayActive();
+  const whole = Math.floor(t), frac = t - whole;
+  legSel.each(function (l) {
+    if (!active || l.i < whole) { this.style.strokeDasharray = ""; this.style.strokeDashoffset = ""; this.style.visibility = ""; }
+    else if (l.i === whole) { this.style.strokeDasharray = `${l.len} ${l.len}`; this.style.strokeDashoffset = l.len * (1 - frac); this.style.visibility = ""; }
+    else this.style.visibility = "hidden";
+  });
+  aptSel.style("visibility", d => active && d.first > whole ? "hidden" : null);
+  // dashes are in path units, so the stroke can't be non-scaling while drawing
+  legSel.style("vector-effect", active ? "none" : null).style("stroke-width", active ? `${2 / k}px` : null);
+  if (active && legs[whole]) {
+    const l = legs[whole];
+    const p = legSel.filter(d => d.i === whole).node().getPointAtLength(l.len * frac);
+    plane.attr("cx", p.x).attr("cy", p.y).attr("r", 6 / k);
+    $("readout").textContent = `Day ${l.day} · ${fmtShort(parseDate(l.date))} · ${D(l.prev + l.nm * frac)}`;
+    if (whole !== lastWhole) {
+      lastWhole = whole;
+      cards.forEach(c => c.classList.toggle("focus", +c.dataset.i === whole));
+      cardMode = {kind: "leg", i: whole};
+      card.innerHTML = legDetail(l);
+      state.calDay = l.date; drawCal();
+      if (state.follow && state.playing && cards[whole] && !cards[whole].hidden) cards[whole].scrollIntoView({block: "center", behavior: "smooth"});
+    }
+    if (state.follow && state.playing) svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(k, 4)).translate(-p.x, -p.y));
+  } else {
+    plane.attr("r", 0);
+    lastWhole = -1;
+    $("readout").textContent = `${D(totalNm)} total`;
+  }
+  scrub.value = active ? t : N;
+  rescale();
+}
+let raf = null, lastT = 0;
+function frame(ts) {
+  const dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0; lastT = ts;
+  const l = legs[Math.floor(state.replay)];
+  const per = l ? Math.min(2.2, 0.45 + l.len / 260) / state.speed : 1;   // seconds per leg; longer legs take longer
+  state.replay = Math.min(N, state.replay + dt / per);
+  if (state.replay >= N) { finishReplay(); return; }
+  drawReplay();
+  raf = requestAnimationFrame(frame);
+}
+function togglePlay() { state.playing ? stopReplay() : startReplay(); }
+function startReplay() {
+  if (state.sel != null || cardMode.kind !== "default") { state.sel = null; legSel.classed("sel", false); aptSel.classed("on", false); cards.forEach(c => c.classList.remove("sel")); }
+  if (!replayActive()) state.replay = 0;
+  state.playing = true; $("play").textContent = "❚❚"; lastT = 0;
+  if (!state.follow) svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
+  raf = requestAnimationFrame(frame);
+}
+function stopReplay(reset = false) {
+  if (state.playing) { state.playing = false; $("play").textContent = "▶"; cancelAnimationFrame(raf); }
+  if (reset && replayActive()) { state.replay = N; drawReplay(); }
+}
+function finishReplay() {
+  stopReplay(); state.replay = N; drawReplay();
+  zoomAll(); closeCard();
+}
+function toggleFollow() { state.follow = !state.follow; $("follow").setAttribute("aria-pressed", state.follow); }
+$("play").onclick = togglePlay;
+$("follow").onclick = toggleFollow;
+$("speed").onclick = () => { state.speed = state.speed === 1 ? 3 : state.speed === 3 ? 8 : 1; $("speed").textContent = state.speed + "×"; };
+scrub.addEventListener("input", () => { stopReplay(); state.replay = Math.min(+scrub.value, N - 0.0001); if (+scrub.value >= N) state.replay = N; drawReplay(); });
+
+/* ---------- calendar ---------- */
+const CS = 12, CG = 3, CL = 16, CT = 14;
+const pad = t0.getDay();   // weeks start on Sunday
+const calSvg = d3.select("#cal");
+const calCells = calDays.map((d, idx) => ({d, s: isoDay(d), col: Math.floor((pad + idx) / 7), row: (pad + idx) % 7}));
+const nCols = d3.max(calCells, c => c.col) + 1;
+calSvg.attr("width", CL + nCols * (CS + CG)).attr("height", CT + 7 * (CS + CG));
+calSvg.selectAll("text.m").data(calCells.filter((c, i) => i === 0 || c.d.getDate() === 1)).join("text").attr("class", "m")
+  .attr("x", c => CL + c.col * (CS + CG)).attr("y", 9).text(c => d3.timeFormat("%b")(c.d));
+calSvg.selectAll("text.w").data([[1, "M"], [3, "W"], [5, "F"]]).join("text").attr("class", "w")
+  .attr("x", 0).attr("y", ([r]) => CT + r * (CS + CG) + 9.5).text(([, t]) => t);
+const calRects = calSvg.selectAll("rect").data(calCells).join("rect")
+  .attr("x", c => CL + c.col * (CS + CG)).attr("y", c => CT + c.row * (CS + CG)).attr("width", CS).attr("height", CS).attr("rx", 2.5)
+  .on("mousemove", (e, c) => {
+    const ls = perDay.get(c.s) || [];
+    calTip(`<b>${fmtDay(c.d)}</b> · Day ${dayN(c.s)}<br>${ls.length ? ls.map(l => esc(l.path.join(" → "))).join("<br>") + `<div class="d">${D(d3.sum(ls, l => l.nm))}</div>` : '<span class="d">On the ground</span>'}`, e.target);
+    setHL(ls.map(l => l.i));
+  })
+  .on("mouseleave", () => { hideTip(); setHL([]); })
+  .on("click", (e, c) => {
+    if (!perDay.has(c.s)) return;
+    const sec = $("d-" + c.s); if (sec && !sec.hidden) sec.scrollIntoView({block: "start"});
+    showDay(c.s);
+  });
+const maxPer = d3.max(byDay, ([, v]) => v.length);
+function drawCal() {
+  const css = getComputedStyle(document.documentElement);
+  const empty = css.getPropertyValue("--chip").trim();
+  calRects.attr("fill", c => {
+    const n = (perDay.get(c.s) || []).filter(matches).length;
+    return n ? ramp(0.25 + 0.75 * (n - 1) / Math.max(1, maxPer - 1)) : empty;
+  }).classed("on", c => c.s === state.calDay);
+  $("caltxt").innerHTML = `<b>${dates.length} of ${spanDays}</b>days in the cockpit<br>longest run: ${best} days straight
+    <div class="cal-key">fewer <span class="sw" style="background:${ramp(0.25)}"></span><span class="sw" style="background:${ramp(0.62)}"></span><span class="sw" style="background:${ramp(1)}"></span> more legs</div>`;
+}
+function calTip(html, el) {
+  tip.innerHTML = html;
+  const r = box.getBoundingClientRect(), cr = el.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(cr.left - r.left - 20, r.width - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (r.height - tip.offsetHeight - 10) + "px";
+  tip.style.opacity = 1;
+}
+
+/* ---------- by the numbers ---------- */
+const maxBy = (arr, f) => arr.reduce((a, b) => f(b) > f(a) ? b : a);
+const goTo = g => {
+  document.querySelector(".chart").scrollIntoView({block: "start"});
+  if (String(g).startsWith("a:")) { const id = g.slice(2); showAirport(id); zoomTo([ll(id)], 8); }
+  else select(+g, {zoom: true, scroll: false});
+};
+function renderNumbers() {
+  const logged = legs.filter(l => l.minutes != null);
+  const north = maxBy(fieldIds, id => A[id].lat), south = maxBy(fieldIds, id => -A[id].lat);
+  const days = [...perDay];
+  const busiest = maxBy(days, ([, v]) => v.length);
+  const busiestNm = maxBy(days, ([, v]) => d3.sum(v, l => l.nm));
+  const busiestT = maxBy(days, ([, v]) => d3.sum(v, l => l.minutes || 0));
+  const longest = maxBy(legs, l => l.nm), shortest = maxBy(legs, l => -l.nm);
+  const longestT = maxBy(logged, l => l.minutes), fastest = maxBy(logged.filter(l => l.minutes >= 20), l => l.kt);
+  const stops = maxBy(legs, l => l.via.length);
+  const east = maxBy(fieldIds, id => A[id].lon), west = maxBy(fieldIds, id => -A[id].lon);
+  const sup = [
+    ["Longest leg", D(longest.nm), `${longest.from} → ${longest.to} · ${place(longest.from)} to ${place(longest.to)}`, longest.i],
+    ["Longest in the seat", hm(longestT.minutes), `${longestT.from} → ${longestT.to} · ${longestT.aircraft}`, longestT.i],
+    ["Fastest block speed", SPD(fastest.kt), `${fastest.from} → ${fastest.to} · ${fastest.aircraft}`, fastest.i],
+    ["Shortest hop", D(shortest.nm), `${shortest.from} → ${shortest.to} · ${place(shortest.from)} to ${place(shortest.to)}`, shortest.i],
+    ["Most stops in one leg", `${stops.via.length} stops`, stops.path.join(" · "), stops.i],
+    ["Farthest north", `${A[north].lat.toFixed(2)}° N`, `${north} · ${A[north].name}`, "a:" + north],
+    ["Farthest south", `${A[south].lat.toFixed(2)}° N`, `${south} · ${A[south].name}`, "a:" + south],
+    ["East–west span", `${Math.round((A[east].lon - A[west].lon + 360) % 360)}° of longitude`, `${west} (${place(west)}) to ${east} (${place(east)}), the long way`, null],
+    ["Busiest day", `${busiest[1].length} legs`, `${fmtDay(parseDate(busiest[0]))} · ${busiest[1].map(l => l.to).join(", ")}`, busiest[1][0].i],
+    ["Most distance in a day", D(d3.sum(busiestNm[1], l => l.nm)), `${fmtDay(parseDate(busiestNm[0]))} · ${busiestNm[1].length} legs`, busiestNm[1][0].i],
+    ["Most time in a day", hm(d3.sum(busiestT[1], l => l.minutes || 0)), `${fmtDay(parseDate(busiestT[0]))} · ${busiestT[1].map(l => l.to).join(", ")}`, busiestT[1][0].i],
+    ["Longest streak", `${best} days`, `flying every day, ending ${fmtShort(parseDate(bestEnd))}`, perDay.get(bestEnd)[0].i],
+  ];
+  $("sup").innerHTML = sup.map(([kk, v, d, go]) => `<div ${go != null ? `data-go="${go}" tabindex="0" role="button"` : ""}><div class="k">${kk}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`).join("");
+  const maxNm = aircraft[0][1].nm;
+  $("bars").innerHTML = aircraft.map(([a, v]) => `<div class="bar" data-ac="${esc(a)}" title="Show only the ${esc(a)}" tabindex="0" role="button">
+    <span>${esc(a)}<small>${v.legs} leg${v.legs > 1 ? "s" : ""}${v.min ? ` · ${(v.min / 60).toFixed(1)} h` : ""}</small></span><div class="track"><div class="fill" style="width:${v.nm / maxNm * 100}%"></div></div><span class="nm">${D(v.nm)}</span></div>`).join("");
+  $("flags").innerHTML = countries.map(([cc, n]) => `<button class="flag" data-cc="${cc}" title="${n} airfield${n > 1 ? "s" : ""} — show only legs touching ${esc(regionName.of(cc))}">${flag(cc)} ${esc(regionName.of(cc))}<b>${n}</b></button>`).join("");
+  renderStrip();
+}
+const activate = (el, fn) => { el.addEventListener("click", fn); el.addEventListener("keydown", e => { if (e.key === "Enter") fn(e); }); };
+activate($("sup"), e => { const g = e.target.closest("[data-go]")?.dataset.go; if (g != null) goTo(g); });
+activate($("bars"), e => {
+  const b = e.target.closest(".bar"); if (!b) return;
+  toggleAircraft(b.dataset.ac, true);
+  document.querySelector(".split").scrollIntoView({block: "start"});
+});
+$("flags").addEventListener("click", e => {
+  const b = e.target.closest(".flag"); if (!b) return;
+  state.cc = state.cc === b.dataset.cc ? null : b.dataset.cc;
+  applyFilter();
+  document.querySelector(".split").scrollIntoView({block: "start"});
+});
+
+/* border by border: runs of consecutive legs ending in the same country */
+function renderStrip() {
+  const runs = [];
+  legs.forEach(l => {
+    const cc = A[l.to].country, r = runs[runs.length - 1];
+    if (r && r.cc === cc) r.legs.push(l); else runs.push({cc, legs: [l]});
+  });
+  $("strip").innerHTML = runs.map((r, j) => {
+    const a = r.legs[0], b = r.legs[r.legs.length - 1];
+    const span = a.date === b.date ? fmtShort(parseDate(a.date)) : `${fmtShort(parseDate(a.date))} – ${fmtShort(parseDate(b.date))}`;
+    return `${j ? '<span class="sep">→</span>' : ""}<button class="run" data-run="${j}"><b>${flag(r.cc)} ${esc(regionName.of(r.cc))}</b><span>${span} · ${r.legs.length} leg${r.legs.length > 1 ? "s" : ""} · ${D(d3.sum(r.legs, l => l.nm))}</span></button>`;
+  }).join("");
+  $("strip").onclick = e => {
+    const b = e.target.closest("[data-run]"); if (!b) return;
+    const r = runs[+b.dataset.run];
+    document.querySelector(".chart").scrollIntoView({block: "start"});
+    closeCard();
+    setHL(r.legs.map(l => l.i));
+    zoomTo(r.legs.flatMap(l => l.coords));
+    cards[r.legs[0].i]?.scrollIntoView({block: "center"});
+  };
+}
+
+/* the miles, day by day */
+function renderCum() {
+  const wrap = $("cumwrap"), cs = d3.select("#cum"), ctip = $("ctip");
+  const w = wrap.clientWidth, h = 220, m = {t: 10, r: 16, b: 26, l: 56};
+  const f = UNITS[state.unit].f;
+  let run = 0;
+  const pts = calDays.map(d => { const ls = perDay.get(isoDay(d)) || []; run += d3.sum(ls, l => l.nm); return {d, ls, v: run * f}; });
+  const x = d3.scaleTime().domain([calDays[0], calDays[calDays.length - 1]]).range([m.l, w - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(pts, p => p.v)]).nice().range([h - m.b, m.t]);
+  cs.attr("viewBox", [0, 0, w, h]).attr("height", h).selectAll("*").remove();
+  cs.append("g").attr("class", "grid").selectAll("line").data(y.ticks(4).slice(1)).join("line")
+    .attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+  cs.append("g").attr("class", "ax").attr("transform", `translate(0,${h - m.b})`)
+    .call(d3.axisBottom(x).ticks(d3.timeWeek.every(w > 700 ? 1 : 2)).tickFormat(d3.timeFormat("%b %-d")).tickSizeOuter(0));
+  cs.append("g").attr("class", "ax").attr("transform", `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickFormat(v => fmtNum(v)).tickSize(0)).call(g => g.select(".domain").remove());
+  cs.append("path").attr("class", "area").attr("d", d3.area().curve(d3.curveStepAfter).x(p => x(p.d)).y0(y(0)).y1(p => y(p.v))(pts));
+  cs.append("path").attr("class", "line").attr("d", d3.line().curve(d3.curveStepAfter).x(p => x(p.d)).y(p => y(p.v))(pts));
+  cs.append("g").selectAll("circle").data(pts.filter(p => p.ls.length)).join("circle").attr("class", "dot")
+    .attr("cx", p => x(p.d)).attr("cy", p => y(p.v)).attr("r", 2.5);
+  const xh = cs.append("line").attr("class", "xh").attr("y1", m.t).attr("y2", h - m.b).style("display", "none");
+  const hd = cs.append("circle").attr("class", "hd").attr("r", 5).style("display", "none");
+  cs.append("rect").attr("x", m.l).attr("y", 0).attr("width", w - m.l - m.r).attr("height", h).attr("fill", "transparent").style("cursor", "pointer")
+    .on("mousemove", e => {
+      const [mx] = d3.pointer(e);
+      const p = pts[Math.max(0, Math.min(pts.length - 1, Math.round(d3.timeDay.count(calDays[0], x.invert(mx)))))];
+      xh.style("display", null).attr("x1", x(p.d)).attr("x2", x(p.d));
+      hd.style("display", null).attr("cx", x(p.d)).attr("cy", y(p.v));
+      ctip.innerHTML = `<b>Day ${dayN(isoDay(p.d))}</b> · ${fmtDay(p.d)}<br>${p.ls.length ? `${p.ls.length} leg${p.ls.length > 1 ? "s" : ""} · ${D(d3.sum(p.ls, l => l.nm))} · to ${esc(place(p.ls[p.ls.length - 1].to))}` : "On the ground"}<br><b>${fmtNum(Math.round(p.v))} ${UNITS[state.unit].l}</b> so far`;
+      ctip.style.opacity = 1;
+      const tx = x(p.d) + 12, tw = ctip.offsetWidth;
+      ctip.style.left = (tx + tw > w ? x(p.d) - tw - 12 : tx) + "px";
+      ctip.style.top = (y(p.v) + 20) + "px";
+    })
+    .on("mouseleave", () => { xh.style("display", "none"); hd.style("display", "none"); ctip.style.opacity = 0; })
+    .on("click", e => {
+      const [mx] = d3.pointer(e);
+      const p = pts[Math.max(0, Math.min(pts.length - 1, Math.round(d3.timeDay.count(calDays[0], x.invert(mx)))))];
+      if (!p.ls.length) return;
+      document.querySelector(".chart").scrollIntoView({block: "start"});
+      showDay(isoDay(p.d));
+      $("d-" + isoDay(p.d))?.scrollIntoView({block: "start"});
+    });
+}
+
+/* ---------- boot ---------- */
+setSeg("sort", state.sort); setSeg("unit", state.unit);
+renderHeader();
+renderNumbers();
+legSel.attr("stroke", l => rampAt(l.i));
+card.innerHTML = defaultCard();
+state.replay = N;
+renderJournal();
+let lastW = 0, lastH = 0;
+new ResizeObserver(() => {
+  if (box.clientWidth === lastW && box.clientHeight === lastH) return;
+  lastW = box.clientWidth; lastH = box.clientHeight;
+  layout();
+}).observe(box);
+let lastCW = 0;
+new ResizeObserver(() => { const w = $("cumwrap").clientWidth; if (w !== lastCW) { lastCW = w; renderCum(); } }).observe($("cumwrap"));
+const fromHash = legs.find(l => l.id === location.hash.slice(1));
+if (fromHash) requestAnimationFrame(() => requestAnimationFrame(() => select(fromHash.i, {zoom: true, scroll: true})));
 </script>
 </body>
 </html>
