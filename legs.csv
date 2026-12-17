@@ -106,3 +106,5 @@ seq,date,aircraft,from,via,to,minutes,note
 1020,2026-12-02,HJet HA420,RJNW,,RJGG,35,"back southeast over the Japanese Alps to Chubu Centrair, on its own island in Ise Bay"
 1030,2026-12-11,Citation Longitude,RJGG,,RJFR,69,"292 miles west down the length of the Inland Sea to Kitakyushu, at the far end of Honshu on the Kanmon Strait. The airport is on its own island in the Suo Sea, a bridge off Kokura - a 24-hour runway, which is why the night freight lives there"
 1040,2026-12-12,HJet HA420,RJFR,,RKSI,72,"312 miles across the Korea Strait and northwest over the peninsula to Incheon, out on the Yellow Sea west of Seoul. Korea, and off Japan after a month of it"
+1050,2026-12-17,HJet HA420,RKSI,,ZKPY,40,North out of Incheon across the DMZ to Pyongyang Sunan. Forty minutes to cross a border nobody crosses
+1060,2026-12-17,HJet HA420,ZKPY,,ZYTL,53,"West across the Yellow Sea to Dalian, out on the tip of the Liaodong peninsula. Back in China, with the Bohai Sea and the whole run down the coast ahead"

@@ -1298,5 +1298,25 @@
 "country": "CN",
 "type": "large_airport",
 "source": "ourairports"
+},
+"ZKPY": {
+"ident": "ZKPY",
+"name": "Pyongyang Sunan International Airport",
+"lat": 39.2241,
+"lon": 125.67,
+"municipality": "Pyongyang",
+"country": "KP",
+"type": "large_airport",
+"source": "ourairports"
+},
+"ZYTL": {
+"ident": "ZYTL",
+"name": "Dalian Zhoushuizi International Airport",
+"lat": 38.9657,
+"lon": 121.5385,
+"municipality": "Dalian (Ganjingzi)",
+"country": "CN",
+"type": "large_airport",
+"source": "ourairports"
 }
 }
