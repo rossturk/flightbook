@@ -5,16 +5,16 @@ in itself". None of them are promises.
 
 ## The log itself
 
-- [ ] **Add-a-leg script.** `just add RJFR RKSI "HJet HA420" 72 "note…"`. It would
+- [x] **Add-a-leg script.** `just add RJFR RKSI "HJet HA420" 72 "note…"`. It would
       pick the next `seq` in steps of 10, refuse a `from` that doesn't match the
       last `to`, refuse a leg that's already there (the double-logging bug),
       resolve any new identifier against OurAirports, and regenerate `legs.csv`.
-- [ ] **`just check`.** Run the chain test, check that every identifier resolves in
+- [x] **`just check`.** Run the chain test, check that every identifier resolves in
       `airports.json`, flag `seq` collisions and dates that go backwards, and
       warn when two adjacent legs are the same hop.
 - [ ] **Pre-commit hook** that runs `just check`, so a broken chain never gets
       pushed.
-- [ ] **Bring back the airports.json rebuild** (from the deleted handoff) as
+- [x] **Bring back the airports.json rebuild** (from the deleted handoff) as
       `just airports`, with the internal-id misses kept in a small hand-mapped
       table instead of in someone's head.
 - [ ] **Optional fields worth recording going forward:** departure and arrival

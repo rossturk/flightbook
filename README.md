@@ -18,7 +18,34 @@ on to **Incheon (RKSI)**.
 | `airports.json` | Coordinates for every identifier the log uses, keyed by that identifier. Enough to plot the route without a network call. |
 | `index.html` | The browsing view, published via GitHub Pages: a day-by-day journal beside a zoomable map of the route, with replay, a flying calendar, milestones, superlatives and a border-by-border strip. Filters, units and the selected leg live in the URL (`?q=fjord&unit=km#leg-750`). Loads d3 from jsDelivr; everything else is local. Press `?` on the page for keyboard shortcuts. |
 | `world.json` | Basemap: `world-atlas@2.0.2` `countries-50m`, decoded to GeoJSON, rounded to 2 dp, Antarctica dropped, each country tagged with its ISO alpha-2 code (`properties.cc`) so visited countries can be shaded. |
-| `justfile` | `just run` serves the folder locally and opens the page (the page fetches its JSON, so `file://` won't work). |
+| `justfile` | `just run` serves the folder locally and opens the page (the page fetches its JSON, so `file://` won't work). See below for the rest. |
+| `scripts/flightbook.py` | The log tool behind `just add`, `just check` and `just airports`. Stdlib only. |
+
+## Adding a leg
+
+```
+just add RKSI ZKPY "HJet HA420" 0:40:29 "North out of Incheon across the DMZ…"
+```
+
+Takes `FROM TO AIRCRAFT TIME NOTE`, then optionally `--via A,B`, `--date
+YYYY-MM-DD` (default today) and `--force`. The time can be plain minutes or
+`h:mm:ss` copied straight off the sim logbook; `-` means the sim never recorded
+it. It picks the next `seq` in steps of 10, resolves any unfamiliar identifier
+against OurAirports, and regenerates `legs.csv` and `airports.json`.
+
+It refuses to write if the leg doesn't start where the log left off, or if that
+hop is already in the log — the second is the double-logging bug, where the same
+flight gets entered once from the app and once by hand. `--force` overrides
+both. It also complains about an improbable block speed, which in practice means
+a mistyped time or the wrong airport.
+
+```
+just check      # chain, seq, dates, identifiers, csv in step
+just check --fix  # regenerate the derived files first
+just airports   # rebuild airports.json from OurAirports
+```
+
+`check` exits non-zero on any problem, so it works as a pre-commit hook.
 
 ## Schema
 
